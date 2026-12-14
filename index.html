@@ -3,74 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BellmanLoop: HK CDS Cut-off Card</title>
-<meta name="claude:search" content="Company website for BellmanLoop, a small credit risk practice for lenders, with its first product page for Hong Kong licensed money lenders preparing for Credit Data Smart and the debt servicing ratio cap. Visitors try a DSR calculator that sizes a loan to fit the cap, read the lender pain points, the three-step offer and FAQ, in English or Traditional Chinese. Ink and indigo product-site style. Prices are quoted after a free note.">
+<title>BellmanLoop: approval rules for Hong Kong money lenders</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0A0E14);--bg2:light-dark(#F6F8FB,#0F141C);--ink:light-dark(#0B0E14,#E6EAF2);--ink2:light-dark(#1A1F2B,#C3CAD6);--mut:light-dark(#5B6472,#8A93A3);--line:light-dark(#E2E7EE,#262C39);--pri:light-dark(#4F46E5,#8B83FF);--pri-bg:light-dark(#EEEDFD,#1E1B33);--cy:light-dark(#0891B2,#22D3EE);--ok:light-dark(#0A7D34,#2BD576);--no:light-dark(#C2362F,#FF5A52);--ph:light-dark(#FBF1E0,#2B210C);--ph-ink:light-dark(#8A5200,#FFB020)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0B0F14);--bg2:light-dark(#F5F6F8,#11161D);--ink:light-dark(#0B0E14,#E8EBF0);--ink2:light-dark(#2A303B,#C5CBD5);--mut:light-dark(#5E6673,#8C95A3);--line:light-dark(#E1E4E9,#262C36);--acc:light-dark(#0E4F7A,#6FB7E6);--acc-bg:light-dark(#EAF2F8,#14222E);--ok:light-dark(#0A6B33,#3DCB7E);--no:light-dark(#B42318,#FF6B5E)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans TC",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 html[data-l=zh] .e,html:not([data-l=zh]) .z{display:none}
-a{color:var(--pri)}
-.wrap{max-width:1240px;margin:0 auto}
+a{color:var(--acc)}
+.wrap{max-width:1180px;margin:0 auto}
 .band{padding:clamp(32px,4.5vw,72px) max(5vw,16px)}
-.draft{background:var(--ph);color:var(--ph-ink);font-size:14px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
 nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto}
-.logo i{width:28px;height:28px;border-radius:8px;background:#0B0E14;display:grid;place-items:center}
+.logo i{width:28px;height:28px;border-radius:7px;background:#0B0E14;display:grid;place-items:center}
 nav a.l{color:var(--ink2);text-decoration:none;font-size:15px;font-weight:500}
-nav a.l:hover,nav a.l[aria-current]{color:var(--pri)}
-.lang{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-height:40px;padding:0 12px;font:600 14px Inter,"Noto Sans TC",sans-serif;cursor:pointer}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:650;font-size:15px;text-decoration:none;border:1px solid transparent;white-space:nowrap;cursor:pointer}
-.btn.p{background:#4F46E5;color:#fff}.btn.p:hover{filter:brightness(1.08)}
+nav a.l:hover,nav a.l[aria-current]{color:var(--acc)}
+.lang{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;min-height:40px;padding:0 12px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:650;font-size:15px;text-decoration:none;border:1px solid transparent;white-space:nowrap;cursor:pointer}
+.btn.p{background:#0B0E14;color:#fff}.btn.p:hover{background:#0E4F7A}
+:root[data-theme=dark] .btn.p{background:#E8EBF0;color:#0B0E14}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.p{background:#E8EBF0;color:#0B0E14}}
 .btn.s{border-color:var(--line);color:var(--ink);background:var(--bg)}
-.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,.lang:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
-h1{font-size:clamp(34px,4.6vw,52px);line-height:1.06;letter-spacing:-.025em;margin:0 0 18px;font-weight:800;text-wrap:balance}
-h2{font-size:clamp(26px,3vw,34px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;font-weight:800;text-wrap:balance}
-h3{font-size:19px;line-height:1.3;margin:0 0 6px;font-weight:750}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,.lang:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1{font-size:clamp(32px,4.2vw,48px);line-height:1.1;letter-spacing:-.02em;margin:0 0 18px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(25px,2.8vw,32px);line-height:1.15;letter-spacing:-.015em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h3{font-size:18.5px;line-height:1.35;margin:0 0 6px;font-weight:750}
 .lead{font-size:18px;color:var(--ink2);max-width:36em;margin:0 0 26px}
 .sub{color:var(--mut);max-width:46em;margin:0 0 28px}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 .alt{background:var(--bg2);border-block:1px solid var(--line)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:16px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
-.facts b{display:block;font-size:24px;letter-spacing:-.01em}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:16px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.facts b{display:block;font-size:22px;letter-spacing:-.01em}
 .facts span{font-size:14px;color:var(--mut)}
 .facts b span{font-size:inherit;color:inherit}
-/* calculator */
-.calc{background:#0B0E14;color:#E6EAF2;border-radius:18px;padding:clamp(20px,3vw,30px);border:1px solid #262C39}
+.calc{background:#0B0E14;color:#E8EBF0;border-radius:14px;padding:clamp(20px,3vw,28px);border:1px solid #262C36}
 .calc h3{color:#fff;font-size:18px}
-.calc .note{font-size:13px;color:#8A93A3;margin:4px 0 16px}
+.calc .note{font-size:13px;color:#9AA3B2;margin:4px 0 16px}
 .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
-.in label{display:grid;gap:4px;font-size:13px;color:#C3CAD6}
-.in input{font:600 16px Inter,sans-serif;background:#0F141C;color:#fff;border:1px solid #333B4B;border-radius:10px;min-height:44px;padding:0 12px;width:100%}
-.meter{margin:20px 0 8px;height:16px;background:#1A2030;border-radius:99px;position:relative;overflow:visible}
-.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#22D3EE;transition:width .3s}
-.meter i.over{background:#FF5A52}
+.in label{display:grid;gap:4px;font-size:13px;color:#C5CBD5}
+.in input{font:600 16px inherit;font-family:inherit;background:#11161D;color:#fff;border:1px solid #333B48;border-radius:8px;min-height:44px;padding:0 12px;width:100%}
+.meter{margin:20px 0 8px;height:14px;background:#1A202B;border-radius:99px;position:relative}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#6FB7E6;transition:width .3s}
+.meter i.over{background:#FF6B5E}
 .meter u{position:absolute;top:-6px;bottom:-6px;width:2px;background:#fff}
 .out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.out div{background:#0F141C;border:1px solid #262C39;border-radius:10px;padding:10px 12px}
-.out small{display:block;font-size:12px;color:#8A93A3}
+.out div{background:#11161D;border:1px solid #262C36;border-radius:8px;padding:10px 12px}
+.out small{display:block;font-size:12px;color:#9AA3B2;line-height:1.35}
 .out b{font-size:20px;color:#fff}
-.verdict{margin-top:14px;padding:12px 14px;border-radius:10px;font-weight:600;font-size:15px}
-.verdict.ok{background:#0E2A1B;color:#7CE7A6}.verdict.bad{background:#2E1313;color:#FFA39E}.verdict.na{background:#1E1B33;color:#C8C4FF}
-/* cards */
+.verdict{margin-top:14px;padding:12px 14px;border-radius:8px;font-weight:600;font-size:15px}
+.verdict.ok{background:#0E2A1B;color:#8FE3B0}.verdict.bad{background:#2E1414;color:#FFAAA3}.verdict.na{background:#14222E;color:#B7DAF2}
+.calc .fine{font-size:12.5px;color:#9AA3B2;margin:12px 0 0;line-height:1.5}
 .pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.pain{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:10px;align-content:start}
-.pain .n{font-weight:800;color:var(--pri);font-size:14px}
+.pain{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:24px;display:grid;gap:10px;align-content:start}
+.pain .n{font-weight:700;color:var(--acc);font-size:13px}
 .pain p{margin:0;color:var(--ink2)}
-.pain .we{background:var(--pri-bg);border-radius:10px;padding:12px 14px;font-size:15px}
+.pain .we{background:var(--acc-bg);border-radius:8px;padding:12px 14px;font-size:15px}
+.ex{font-size:14px;border-left:3px solid var(--acc);padding:6px 0 6px 12px;color:var(--ink2)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.step{border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.step{border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
 .step ul{margin:0;padding-left:18px;color:var(--ink2);font-size:15.5px;display:grid;gap:6px}
 .step .t{margin-top:auto;display:flex;gap:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
 .step .t small{display:block;color:var(--mut);font-size:12.5px}
-.price{font-weight:650}
-.free{color:var(--ok);font-weight:700}
+.price{font-weight:650}.free{color:var(--ok);font-weight:700}
+.disc{margin:22px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:8px;font-size:14.5px;color:var(--ink2);background:var(--bg2)}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);align-items:start}
+.who .card{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--bg)}
+.who .card b{font-size:20px;display:block}
+.who .card span{color:var(--mut);font-size:14.5px}
+.who p{margin:0 0 12px;color:var(--ink2)}
 .scope{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 .scope ul{margin:0;padding:0;list-style:none}
 .scope li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
@@ -78,195 +81,195 @@ h3{font-size:19px;line-height:1.3;margin:0 0 6px;font-weight:750}
 .yes b{color:var(--ok)}.no b{color:var(--no)}
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
 details{border-bottom:1px solid var(--line);padding:16px 0}
-summary{cursor:pointer;font-weight:650;font-size:17px}
+summary{cursor:pointer;font-weight:650;font-size:16.5px}
 details p{margin:10px 0 0;color:var(--ink2)}
-.cta{background:#0B0E14;color:#E6EAF2;border-radius:18px;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
-.cta h2{color:#fff}.cta p{margin:0;opacity:.85;max-width:40em}
-.cta .btn.p{background:#22D3EE;color:#0B0E14}
-.addr{display:block;margin-top:10px;font-size:14px;opacity:.8}
+.cta{background:#0B0E14;color:#E8EBF0;border-radius:14px;padding:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.cta h2{color:#fff}.cta p{margin:0;opacity:.88;max-width:40em}
+.cta .btn.p{background:#fff;color:#0B0E14}
+.addr{display:block;margin-top:10px;font-size:14px;opacity:.85}
 .src{font-size:13px;color:var(--mut);margin-top:18px}
-/* home */
-.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.prod{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
-.prod .tag{font-size:13px;font-weight:700;color:var(--cy)}
-.prod.soon{border-style:dashed;color:var(--mut)}
+.prod{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--bg);display:flex;flex-direction:column;gap:10px;max-width:560px}
+.prod .tag{font-size:13px;font-weight:700;color:var(--acc)}
 .prod p{margin:0;color:var(--ink2)}
-.prod.soon p{color:var(--mut)}
-.prod .btn{margin-top:auto;align-self:flex-start}
-.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.loop div{border-top:3px solid var(--pri);padding-top:12px}
-.loop div:last-child{border-top-color:var(--cy)}
+.prod .btn{align-self:flex-start}
+.loop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.loop div{border-top:3px solid var(--acc);padding-top:12px}
 .loop p{margin:0;color:var(--ink2);font-size:15.5px}
+.priv{max-width:820px}
+.priv p{color:var(--ink2)}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 [data-view]{display:none}[data-view].on{display:block}
-@media(max-width:900px){.hero,.pains,.faq,.scope,.prods{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){nav a.l{display:none}.cta{grid-template-columns:minmax(0,1fr)}.out{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.hero,.pains,.faq,.scope,.who{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a.l,nav .btn{display:none}.cta{grid-template-columns:minmax(0,1fr)}.out{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.in,.loop{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 </style>
 </head>
 <body>
 <nav>
-  <a class="logo" href="#home"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 8a4 4 0 1 0 4-4" stroke="#06B6D4" stroke-width="2.2" stroke-linecap="round"/><circle cx="8" cy="4" r="1.8" fill="#8B83FF"/></svg></i>BellmanLoop</a>
+  <a class="logo" href="#home"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 8a4 4 0 1 0 4-4" stroke="#6FB7E6" stroke-width="2.2" stroke-linecap="round"/><circle cx="8" cy="4" r="1.8" fill="#fff"/></svg></i>BellmanLoop</a>
   <a class="l" href="#home" data-nav="home"><span class="e">Company</span><span class="z">公司</span></a>
-  <a class="l" href="#hk-cds" data-nav="hk-cds"><span class="e">HK: CDS Cut-off Card</span><span class="z">香港：信資通批核卡</span></a>
+  <a class="l" href="#hk-cds" data-nav="hk-cds"><span class="e">Hong Kong money lenders</span><span class="z">香港放債人</span></a>
   <button class="lang" id="lang" type="button" aria-label="Switch language">中文</button>
   <a class="btn p" href="#contact"><span class="e">Contact</span><span class="z">聯絡我們</span></a>
 </nav>
 
-<!-- ================= COMPANY HOME ================= -->
+<!-- ============ COMPANY ============ -->
 <div data-view="home">
 <header class="band"><div class="wrap hero">
   <div>
-    <h1><span class="e">Credit and fraud decision rules for lenders</span><span class="z">為放債機構訂立信貸及防詐騙決策規則</span></h1>
-    <p class="lead"><span class="e">Each market has its own rules and data. We build one product for each: a fixed-scope piece of work that turns new rules and data into clear approve, limit and decline decisions, tested on the lender's own loans.</span><span class="z">每個市場有自己的規例和數據。我們為每個市場設計一項產品：範圍固定，把新規例和新數據變成清楚的批核、額度及拒絕決定，並以放債機構自己的貸款數據驗證。</span></p>
-    <div class="row"><a class="btn p" href="#hk-cds"><span class="e">See the Hong Kong product</span><span class="z">查看香港產品</span></a><a class="btn s" href="#contact"><span class="e">Talk to us</span><span class="z">與我們聯絡</span></a></div>
-    <div class="facts">
-      <div><b><span class="e">About 10 years</span><span class="z">約10年</span></b><span><span class="e">fraud and credit risk work at scale in lending and payments</span><span class="z">大規模借貸及支付業務的防詐騙與信貸風險經驗</span></span></div>
-      <div><b><span class="e">One desk</span><span class="z">一套規則</span></b><span><span class="e">fraud and credit together, because many early defaults are fraud</span><span class="z">防詐騙與信貸一併處理，因為不少早期違約其實是詐騙</span></span></div>
-      <div><b><span class="e">Any system</span><span class="z">任何系統</span></b><span><span class="e">rules written for the system you already use</span><span class="z">規則配合您現有的系統</span></span></div>
-    </div>
+    <h1><span class="e">Credit and fraud decision rules for lenders</span><span class="z">為放債機構訂立信貸及防欺詐決策準則</span></h1>
+    <p class="lead"><span class="e">When a market changes its lending rules or its credit data, lenders must decide again who to approve and for how much. We turn the new rules into written approval rules, tested on the lender's own past loans.</span><span class="z">當市場的借貸規例或信貸資料改變，放債機構便要重新決定批給誰、批多少。我們把新規例化為書面批核準則，並以貴公司過往的貸款數據測試。</span></p>
+    <div class="row"><a class="btn p" href="#hk-cds"><span class="e">Hong Kong money lenders</span><span class="z">香港放債人</span></a><a class="btn s" href="#contact"><span class="e">Contact us</span><span class="z">聯絡我們</span></a></div>
   </div>
   <div class="loop" aria-label="How we work">
-    <div><h3><span class="e">Read the rule</span><span class="z">讀懂規例</span></h3><p><span class="e">What the new rule or data source asks, and what it leaves to you.</span><span class="z">新規例或數據要求甚麼，又留給您自行決定甚麼。</span></p></div>
-    <div><h3><span class="e">Set the card</span><span class="z">訂立批核卡</span></h3><p><span class="e">Approve, cap or decline for each band, with the reason written down.</span><span class="z">每個組別：批核、限額或拒絕，並寫明理由。</span></p></div>
-    <div><h3><span class="e">Test it</span><span class="z">驗證</span></h3><p><span class="e">Back-test on your past loans before it goes live.</span><span class="z">上線前以您過往的貸款回測。</span></p></div>
-    <div><h3><span class="e">Review monthly</span><span class="z">每月檢討</span></h3><p><span class="e">Read the numbers and tune the card when they move.</span><span class="z">每月檢視數字，數字變動時調整。</span></p></div>
+    <div><h3><span class="e">Read the rule</span><span class="z">讀懂規例</span></h3><p><span class="e">What the rule asks for, and what it leaves to you.</span><span class="z">規例要求甚麼，又留給貴公司自行決定甚麼。</span></p></div>
+    <div><h3><span class="e">Write the approval rules</span><span class="z">寫出批核準則</span></h3><p><span class="e">Approve, approve a smaller loan, or decline, with the reason.</span><span class="z">批核、批較低金額或拒絕，並寫明理由。</span></p></div>
+    <div><h3><span class="e">Test on past loans</span><span class="z">以過往貸款測試</span></h3><p><span class="e">Before the rules go live.</span><span class="z">準則上線之前先測試。</span></p></div>
+    <div><h3><span class="e">Review each month</span><span class="z">每月檢討</span></h3><p><span class="e">Change the rules when the numbers move.</span><span class="z">數字有變便調整準則。</span></p></div>
   </div>
 </div></header>
-
 <section class="band alt"><div class="wrap">
-  <h2><span class="e">Products by market</span><span class="z">各市場產品</span></h2>
-  <p class="sub"><span class="e">One product per market, built around a dated rule change. More markets will follow.</span><span class="z">每個市場一項產品，針對有明確生效日期的規例改變。更多市場陸續推出。</span></p>
-  <div class="prods">
-    <article class="prod">
-      <span class="tag"><span class="e">Hong Kong · licensed money lenders</span><span class="z">香港・持牌放債人</span></span>
-      <h3><span class="e">CDS Cut-off Card</span><span class="z">信資通批核卡</span></h3>
-      <p><span class="e">Approval rules for the DSR cap (in force since 1 Aug 2026) and for Credit Data Smart reports (from 1 Jun 2027).</span><span class="z">配合供款與入息比率上限（2026年8月1日起生效）及信資通報告（2027年6月1日起）的批核規則。</span></p>
-      <a class="btn p" href="#hk-cds"><span class="e">Open</span><span class="z">查看</span></a>
-    </article>
-    <article class="prod soon"><span class="tag"><span class="e">Next market</span><span class="z">下一個市場</span></span><h3><span class="e">In preparation</span><span class="z">籌備中</span></h3><p><span class="e">A fraud and early-default product for another market.</span><span class="z">為另一個市場而設的防詐騙及早期違約產品。</span></p></article>
-    <article class="prod soon"><span class="tag"><span class="e">Next market</span><span class="z">下一個市場</span></span><h3><span class="e">In preparation</span><span class="z">籌備中</span></h3><p><span class="e">A new-account exposure product for payment firms.</span><span class="z">為支付公司而設的新帳戶風險額度產品。</span></p></article>
-  </div>
+  <h2><span class="e">Products</span><span class="z">產品</span></h2>
+  <p class="sub"><span class="e">One product for each market, built around a dated rule change.</span><span class="z">每個市場一項產品，針對有明確生效日期的規例改變。</span></p>
+  <article class="prod">
+    <span class="tag"><span class="e">Hong Kong · licensed money lenders</span><span class="z">香港・持牌放債人</span></span>
+    <h3><span class="e">Approval rules for the DSR cap and CDS</span><span class="z">還款佔入息比率上限及信資通批核準則</span></h3>
+    <p><span class="e">For the debt servicing ratio cap (in force since 1 Aug 2026) and Credit Data Smart reports (planned from 1 Jun 2027).</span><span class="z">配合還款佔入息比率上限（2026年8月1日起生效）及信資通報告（計劃2027年6月1日起）。</span></p>
+    <a class="btn p" href="#hk-cds"><span class="e">Open</span><span class="z">查看</span></a>
+  </article>
 </div></section>
 </div>
 
-<!-- ================= HK CDS PRODUCT ================= -->
+<!-- ============ HK PRODUCT ============ -->
 <div data-view="hk-cds">
 <header class="band"><div class="wrap hero">
   <div>
-    <h1><span class="e">Keep good borrowers inside the DSR cap</span><span class="z">讓優質借款人符合供款與入息比率上限</span></h1>
-    <p class="lead"><span class="e">For Hong Kong licensed money lenders. The rules tell you what to check. They do not tell you how to decide. We set the decision rules between the CDS report and your approve button, and test them on your own loans.</span><span class="z">為香港持牌放債人而設。規例列明要查甚麼，卻沒有說明如何決定。我們在信資通報告與您的批核按鈕之間訂立決策規則，並以您自己的貸款數據驗證。</span></p>
-    <div class="row"><a class="btn p" href="#contact"><span class="e">Get a free one-page note</span><span class="z">索取免費一頁筆記</span></a><a class="btn s" href="#offer"><span class="e">See the 3 steps</span><span class="z">查看三個步驟</span></a></div>
+    <h1><span class="e">The DSR cap is in force. CDS reports come in 2027. Who do you still approve, and for how much?</span><span class="z">還款佔入息比率上限已生效，信資通報告2027年起要用：哪些客仍然可以批？批多少？</span></h1>
+    <p class="lead"><span class="e">For Hong Kong licensed money lenders. The guidelines say what you must check. They do not say how to decide. We write your approval rules from your own past loans, so you keep the customers who can repay and stop the ones who cannot.</span><span class="z">為香港持牌放債人而設。指引列明必須查核甚麼，卻沒有說明如何決定。我們以貴公司過往的貸款數據寫出批核準則，讓您留住還得起的客戶，停批還不起的客戶。</span></p>
+    <div class="row"><a class="btn p" href="#contact"><span class="e">Ask for the free one-page note</span><span class="z">索取免費一頁分析摘要</span></a><a class="btn s" href="#offer"><span class="e">See the 3 steps</span><span class="z">查看三個步驟</span></a></div>
     <div class="facts">
-      <div><b>35% / 40%</b><span><span class="e">DSR cap for income up to HK$6,000 / HK$12,000, since 1 Aug 2026</span><span class="z">月入HK$6,000或以下／HK$12,000或以下的比率上限，2026年8月1日起</span></span></div>
-      <div><b><span class="e">1 Jun 2027</span><span class="z">2027年6月1日</span></b><span><span class="e">CDS upload every 30 days; about 340 lenders must also use reports</span><span class="z">每30天向信資通上載資料；約340間放債人須查閱報告</span></span></div>
-      <div><b><span class="e">Your own rules</span><span class="z">自訂規則</span></b><span><span class="e">the Companies Registry asks each lender to write its own approval factors (guidelines, para 97)</span><span class="z">公司註冊處要求每間放債人自行以書面訂立批核因素（指引第97段）</span></span></div>
+      <div><b>35% / 40%</b><span><span class="e">DSR cap: income HK$6,000 or less: 35%; HK$6,001 to 12,000: 40%. Since 1 Aug 2026</span><span class="z">比率上限：每月收入HK$6,000或以下：35%；HK$6,001至12,000：40%。2026年8月1日起</span></span></div>
+      <div><b><span class="e">1 Jun 2027</span><span class="z">2027年6月1日</span></b><span><span class="e">Government plan: all lenders upload to CDS every 30 days; an estimated 340 must also use CDS reports</span><span class="z">政府安排：所有放債人每30天向信資通提交資料；估計約340間須使用信資通報告</span></span></div>
+      <div><b><span class="e">Written policy</span><span class="z">書面政策</span></b><span><span class="e">each lender should set out the main factors of its affordability assessment (para 97)</span><span class="z">持牌人須以書面闡述評估負擔能力的主要因素（第97段）</span></span></div>
     </div>
   </div>
   <div class="calc" aria-label="DSR calculator">
-    <h3><span class="e">Try it: does this loan fit the cap?</span><span class="z">試算：這筆貸款是否符合上限？</span></h3>
-    <p class="note"><span class="e">Sample values. Repayment uses a standard monthly instalment at the APR; your loan schedule wins.</span><span class="z">示例數值。每月供款以實際年利率按月等額計算，以貸款合約還款表為準。</span></p>
+    <h3><span class="e">Check one loan against the cap</span><span class="z">以上限核對一筆貸款</span></h3>
+    <p class="note"><span class="e">The default numbers are Case 3 in Annex 8 of the guidelines.</span><span class="z">預設數字為指引附件8的個案3。</span></p>
     <div class="in">
-      <label><span><span class="e">Monthly income (HK$)</span><span class="z">每月入息（港元）</span></span><input id="inc" type="number" inputmode="decimal" min="0" value="6000"></label>
-      <label><span><span class="e">Other unsecured repayments a month (HK$)</span><span class="z">其他無抵押貸款每月供款（港元）</span></span><input id="oth" type="number" inputmode="decimal" min="0" value="1000"></label>
+      <label><span><span class="e">Monthly income (HK$)</span><span class="z">每月收入（港元）</span></span><input id="inc" type="number" inputmode="decimal" min="0" value="6000"></label>
+      <label><span><span class="e">Other unsecured repayments a month, incl. credit cards (HK$)</span><span class="z">其他無抵押債務每月還款，包括信用卡（港元）</span></span><input id="oth" type="number" inputmode="decimal" min="0" value="1000"></label>
       <label><span><span class="e">New loan amount (HK$)</span><span class="z">新貸款金額（港元）</span></span><input id="amt" type="number" inputmode="decimal" min="0" value="20000"></label>
-      <label><span><span class="e">Term (months)</span><span class="z">還款期（月）</span></span><input id="term" type="number" inputmode="numeric" min="1" value="12"></label>
-      <label><span><span class="e">APR (%)</span><span class="z">實際年利率（%）</span></span><input id="apr" type="number" inputmode="decimal" min="0" value="30"></label>
+      <label><span><span class="e">Term (months)</span><span class="z">還款期（月）</span></span><input id="term" type="number" inputmode="numeric" min="1" max="360" value="12"></label>
+      <label><span><span class="e">Effective interest rate a year (%, max 48)</span><span class="z">實際年利率（%，上限48）</span></span><input id="apr" type="number" inputmode="decimal" min="0" max="48" value="30"></label>
     </div>
     <div class="meter"><i id="bar"></i><u id="cap"></u></div>
     <div class="out">
-      <div><small><span class="e">DSR</span><span class="z">供款與入息比率</span></small><b id="dsr">–</b></div>
+      <div><small><span class="e">DSR</span><span class="z">還款佔入息比率</span></small><b id="dsr">–</b></div>
       <div><small><span class="e">Cap</span><span class="z">上限</span></small><b id="capv">–</b></div>
-      <div><small><span class="e">Largest loan that fits</span><span class="z">可批最高金額</span></small><b id="max">–</b></div>
+      <div><small><span class="e">Loan amount at the cap (not an approval)</span><span class="z">上限下的貸款額（並非批核建議）</span></small><b id="max">–</b></div>
     </div>
     <div class="verdict" id="ver"></div>
+    <p class="fine"><span class="e">Illustration only, not legal advice. The monthly repayment follows the method of the Annex 8 examples; your loan schedule wins. Count all unsecured debts at banks and lenders. For a borrower on a fixed-term contract, such as a domestic helper, the term cannot be longer than the contract. Nothing you type leaves your browser.</span><span class="z">只供說明，並非法律意見。每月還款按附件8例子的方法計算，以貸款合約還款表為準。須計入借款人在所有銀行及放債人的無抵押債務。定期合約僱員（例如外傭）的還款期不可超過合約餘下年期。輸入的數字不會離開您的瀏覽器。</span></p>
   </div>
 </div></header>
 
 <section class="band alt" id="pains"><div class="wrap">
-  <h2><span class="e">Four problems the new rules leave to you</span><span class="z">新規例留給您解決的四個問題</span></h2>
-  <p class="sub"><span class="e">Ranked by what they cost you today.</span><span class="z">按目前對您的影響排列。</span></p>
+  <h2><span class="e">Four problems the rules leave to you</span><span class="z">規例留給貴公司解決的四個問題</span></h2>
+  <p class="sub"><span class="e">Two cost you money now. Two start on 1 Jun 2027.</span><span class="z">兩個現在已影響生意，兩個2027年6月1日開始。</span></p>
   <div class="pains">
-    <article class="pain"><span class="n">1</span><h3><span class="e">The cap cuts volume</span><span class="z">上限減少放款量</span></h3>
-      <p><span class="e">Some repeat customers can no longer borrow, and some new applicants fail the cap. A flat decline loses good borrowers.</span><span class="z">部分舊客戶不能再借，部分新申請人超出上限。一律拒絕，會失去優質借款人。</span></p>
-      <div class="we"><span class="e"><b>What we do:</b> use your past loan performance to find how to keep serving each customer group under the new rule, within your risk appetite: which loan size, term or consolidation fits the cap and still pays back.</span><span class="z"><b>我們的做法：</b>以您過往的貸款表現數據，找出在新規例下如何在貴公司的風險承受範圍內繼續服務各類客戶：哪種貸款金額、還款期或債務重組既符合上限，又能如期還款。</span></div></article>
-    <article class="pain"><span class="n">2</span><h3><span class="e">How do you check income when borrowers send no documents?</span><span class="z">借款人不交文件，如何評估入息？</span></h3>
-      <p><span class="e">Every loan needs "reasonable steps" on income, but no document list is set, and CDS shows debts, not income. HK$12,000 is a cliff: a borrower who states HK$12,500 is outside the cap.</span><span class="z">每筆貸款都要就入息採取「合理步驟」，但規例沒有列明文件，信資通亦只顯示債務、不顯示入息。HK$12,000是分界線：申報HK$12,500的借款人便不受上限約束。</span></p>
-      <div class="we"><span class="e"><b>What we do:</b> estimate income when the borrower gives no proof, and set a rule for who must be checked: most applicants pass on the estimate, and only those near the cap or the HK$12,000 line must show proof.</span><span class="z"><b>我們的做法：</b>借款人未提供證明時估算其入息，並訂立需要核實的規則：大部分申請人以估算通過，只有接近上限或HK$12,000分界線的申請人才須出示證明。</span></div></article>
-    <article class="pain"><span class="n">3</span><h3><span class="e">When to pull a report</span><span class="z">何時查閱報告</span></h3>
-      <p><span class="e">Each report costs money. The rules ask for a check before each new loan or significant increase, but do not define "significant".</span><span class="z">每份報告都有成本。規例要求在每筆新貸款或大幅增加貸款前查核，卻沒有界定何謂「大幅」。</span></p>
-      <div class="we"><span class="e"><b>What we do:</b> cheap checks first, then the report only for applicants who can pass, plus one written re-check trigger for top-ups.</span><span class="z"><b>我們的做法：</b>先做低成本查核，只為有機會獲批的申請人查閱報告，並為加借訂立一條書面重查規則。</span></div></article>
-    <article class="pain"><span class="n">4</span><h3><span class="e">Using the report well</span><span class="z">善用信資通報告</span></h3>
-      <p><span class="e">The report shows each borrower's other loans and payment history. The DSR is only one use of it.</span><span class="z">報告顯示借款人的其他貸款及還款紀錄，計算比率只是其中一個用途。</span></p>
-      <div class="we"><span class="e"><b>What we do:</b> rules or a model from report fields and DSR band: approve, approve with a capped first loan, or decline, with a reason in each loan file.</span><span class="z"><b>我們的做法：</b>以報告欄位及比率組別建立規則或模型：批核、限額批核或拒絕，並在每份貸款檔案寫明理由。</span></div></article>
+    <article class="pain"><span class="n"><span class="e">Now</span><span class="z">現在</span></span><h3><span class="e">The cap cuts your loan book</span><span class="z">上限令貸款生意減少</span></h3>
+      <p><span class="e">Some repeat customers can no longer borrow, and some new applicants fail the cap. For domestic helpers the term cannot run past the contract, so the instalment is higher and the cap bites sooner.</span><span class="z">部分舊客戶不能再借，部分新申請人超出上限。外傭貸款的還款期不可超過合約期，每期還款較高，更易超出上限。</span></p>
+      <div class="we"><span class="e"><b>What we do:</b> use your past loans to find which loan sizes and terms each customer group can afford and repay under the cap, within your risk appetite, and which groups to stop serving.</span><span class="z"><b>我們的做法：</b>以貴公司過往貸款表現，找出每類客戶在上限之內負擔得起、又還得到的貸款額及還款期（在貴公司的風險承受範圍內），以及哪些客戶不應再批。</span></div></article>
+    <article class="pain"><span class="n"><span class="e">Now</span><span class="z">現在</span></span><h3><span class="e">How do you check income when the borrower has no payslip?</span><span class="z">借款人沒有糧單，如何確定收入？</span></h3>
+      <p><span class="e">The guidelines ask for "reasonable steps" to find the income, or a reasonable estimate (para 93). They set no document list. But the income decides which cap applies, and whether the cap applies at all. If the file says HK$12,500 and the real income is HK$11,000, the loan can breach your licence condition.</span><span class="z">指引要求採取「合理步驟」確定收入，或作出合理估計（第93段），但沒有列明需要甚麼文件。收入卻決定用哪個上限，以至上限是否適用。檔案寫HK$12,500，實際只有HK$11,000，這筆貸款便可能違反牌照條件。</span></p>
+      <div class="we"><span class="e"><b>What we do:</b> write your income rule: which evidence is enough for each customer type, when an estimate is acceptable, and when you must get proof. Proof is always needed near HK$6,000, near HK$12,000 and near the cap. The basis goes in the loan file. For borrowers with no fixed income, the rule follows Annex 8 (3- or 12-month income record).</span><span class="z"><b>我們的做法：</b>為貴公司寫明收入規則：每類客戶甚麼證明才足夠、何時可用估算、何時必須索取證明。收入接近HK$6,000、HK$12,000，或比率接近上限時，一律要有證明，並把依據記入貸款檔案。沒有固定收入的借款人，按附件8以最近3個月或12個月的入息紀錄計算。</span></div></article>
+    <article class="pain"><span class="n"><span class="e">From 1 Jun 2027</span><span class="z">2027年6月1日起</span></span><h3><span class="e">When to buy a CDS report</span><span class="z">何時查閱信資通報告</span></h3>
+      <p><span class="e">Each report costs money. For a borrower earning HK$12,000 or less you must find the DSR before every loan, from the CDS report once you have joined (paras 99, 104). For other top-ups the guidelines ask for a new assessment before a "significant" increase, also when small increases add up (para 91), but they do not define "significant".</span><span class="z">每份報告都有成本。每月收入HK$12,000或以下的借款人，每次批出貸款前都要確定還款佔入息比率；加入信資通後，須以信資通報告為依據（第99及104段）。其他加借，指引要求在貸款額「大幅增加」前重新評估，多次小額加借累計亦然（第91段），但沒有界定何謂「大幅」。</span></p>
+      <div class="we"><span class="e"><b>What we do:</b> cheap checks first, so you do not buy a report for an applicant you will decline anyway; a report before every approval where the rules require one; one written definition of a "significant" top-up for the rest.</span><span class="z"><b>我們的做法：</b>先做低成本查核，不為肯定不批的申請付報告費；凡規例要求，批核前必查報告；其餘加借，寫明何謂「大幅」。</span></div></article>
+    <article class="pain"><span class="n"><span class="e">From 1 Jun 2027</span><span class="z">2027年6月1日起</span></span><h3><span class="e">Borrowers with loans at many lenders</span><span class="z">借款人在多間公司疊數</span></h3>
+      <p><span class="e">Today you cannot see a borrower's loans at other lenders. The CDS report will show them, with the payment record. The DSR is only one use of it.</span><span class="z">現時您看不到借款人在其他公司的貸款。信資通報告會顯示這些貸款及還款紀錄，計算比率只是其中一個用途。</span></p>
+      <div class="we"><span class="e"><b>What we do:</b> approval rules or a scoring model from the report fields and the DSR band, with a reason in each loan file.</span><span class="z"><b>我們的做法：</b>以報告欄位及比率組別建立批核準則或評分模型，並在每份貸款檔案寫明理由。</span></div>
+      <div class="ex"><span class="e">Example rule: 2 active loans elsewhere and DSR 30% to 35%: approve, first loan at most HK$8,000.</span><span class="z">準則例子：在其他公司有2筆未清貸款，比率30%至35%：可批，首筆貸款最多HK$8,000。</span></div></article>
   </div>
 </div></section>
 
 <section class="band" id="offer"><div class="wrap">
-  <h2><span class="e">Three steps. Stop after any one.</span><span class="z">三個步驟，隨時可停。</span></h2>
-  <p class="sub"><span class="e">Fixed scope and price, agreed in writing before work starts. You own every rule and card.</span><span class="z">範圍及價錢固定，開始前以書面確認。所有規則及批核卡歸您所有。</span></p>
+  <h2><span class="e">Three steps. Stop after any one.</span><span class="z">三個步驟，每一步之後都可以停。</span></h2>
+  <p class="sub"><span class="e">A fixed fee for each step, agreed in writing before work starts. Nothing is charged per loan. You own every rule and model.</span><span class="z">每一步固定收費，開始前以書面議定，不按每筆貸款收費。所有準則及模型歸貴公司所有。</span></p>
   <div class="steps">
-    <article class="step"><h3><span class="e">1. Findings note</span><span class="z">1. 一頁筆記</span></h3>
-      <ul><li><span class="e">What CDS and the cap mean for your firm</span><span class="z">信資通及上限對貴公司的影響</span></li><li><span class="e">2 or 3 risks, each with a number</span><span class="z">2至3項風險，每項附數字</span></li><li><span class="e">One small first step</span><span class="z">一個小小的第一步</span></li></ul>
-      <div class="t"><div><small><span class="e">Time</span><span class="z">時間</span></small><span class="e">1 week</span><span class="z">1星期</span></div><div><small><span class="e">Price</span><span class="z">價錢</span></small><span class="free"><span class="e">Free</span><span class="z">免費</span></span></div></div></article>
-    <article class="step"><h3><span class="e">2. Cut-off decision check</span><span class="z">2. 批核界線檢查</span></h3>
-      <ul><li><span class="e">Approval rules or a scoring model, built from CDS report fields and DSR band</span><span class="z">批核規則或評分模型，以信資通報告欄位及比率組別建立</span></li><li><span class="e">Breakeven line for each product</span><span class="z">每項產品的收支平衡線</span></li><li><span class="e">Back-test on 12 months of your loans</span><span class="z">以您12個月的貸款回測</span></li><li><span class="e">Income rule and the affordability page of your written policy</span><span class="z">入息規則及書面政策中的負擔能力部分</span></li></ul>
-      <div class="t"><div><small><span class="e">Time</span><span class="z">時間</span></small><span class="e">2 weeks</span><span class="z">2星期</span></div><div><small><span class="e">Price</span><span class="z">價錢</span></small><span class="price"><span class="e">Quoted after the free note</span><span class="z">提供筆記後報價</span></span></div></div></article>
+    <article class="step"><h3><span class="e">1. One-page note</span><span class="z">1. 一頁分析摘要</span></h3>
+      <ul><li><span class="e">What the cap and CDS mean for your firm, from public facts</span><span class="z">上限及信資通對貴公司的影響（只用公開資料）</span></li><li><span class="e">2 or 3 risks, each with a number</span><span class="z">2至3項風險，每項附數字</span></li><li><span class="e">One small first step</span><span class="z">一個小小的第一步</span></li></ul>
+      <div class="t"><div><small><span class="e">Time</span><span class="z">時間</span></small><span class="e">1 week</span><span class="z">1星期</span></div><div><small><span class="e">Fee</span><span class="z">收費</span></small><span class="free"><span class="e">Free</span><span class="z">免費</span></span></div></div></article>
+    <article class="step"><h3><span class="e">2. Approval rules check</span><span class="z">2. 批核準則檢查</span></h3>
+      <ul><li><span class="e">Approval rules or a scoring model, built from CDS report fields and DSR band</span><span class="z">批核準則或評分模型，以信資通報告欄位及比率組別建立</span></li><li><span class="e">The default rate at which each product breaks even</span><span class="z">每項產品收支平衡的違約率</span></li><li><span class="e">A test on 12 months of your past loans</span><span class="z">以貴公司12個月的過往貸款數據測試</span></li><li><span class="e">Income rule, and draft wording of these rules for your own written policy (you and your adviser review and adopt it)</span><span class="z">收入規則，以及供貴公司書面政策採用的準則草擬文字（由貴公司及顧問審閱後自行採納）</span></li></ul>
+      <div class="t"><div><small><span class="e">Time</span><span class="z">時間</span></small><span class="e">2 weeks</span><span class="z">2星期</span></div><div><small><span class="e">Fee</span><span class="z">收費</span></small><span class="price"><span class="e">Fixed, quoted after the note</span><span class="z">固定收費，提供摘要後報價</span></span></div></div></article>
     <article class="step"><h3><span class="e">3. Monthly review</span><span class="z">3. 每月檢討</span></h3>
-      <ul><li><span class="e">Approval rate, first-payment default, DSR exceptions, upload rejects</span><span class="z">批核率、首期違約、比率例外、上載被拒</span></li><li><span class="e">Card changes when the numbers move</span><span class="z">數字變動時調整批核卡</span></li><li><span class="e">Sample of loan files checked for a full record</span><span class="z">抽查貸款檔案紀錄是否完整</span></li></ul>
-      <div class="t"><div><small><span class="e">Time</span><span class="z">時間</span></small><span class="e">Monthly</span><span class="z">每月</span></div><div><small><span class="e">Price</span><span class="z">價錢</span></small><span class="price"><span class="e">Quoted after the free note</span><span class="z">提供筆記後報價</span></span></div></div></article>
+      <ul><li><span class="e">Approval rate, loans unpaid at the first instalment, cases over the cap, CDS upload returns</span><span class="z">批核率、第一期還款即拖欠、超出比率上限的個案、信資通上載被退回的紀錄</span></li><li><span class="e">Rule changes when the numbers move</span><span class="z">數字有變便調整準則</span></li><li><span class="e">Sample of loan files: is the decision reason recorded as the rules say? (Not a compliance audit)</span><span class="z">抽查貸款檔案：批核理由有否按準則記錄（並非合規審核）</span></li></ul>
+      <div class="t"><div><small><span class="e">Time</span><span class="z">時間</span></small><span class="e">Monthly</span><span class="z">每月</span></div><div><small><span class="e">Fee</span><span class="z">收費</span></small><span class="price"><span class="e">Fixed monthly, quoted after the note</span><span class="z">每月固定，提供摘要後報價</span></span></div></div></article>
+  </div>
+  <p class="disc"><span class="e">This is not legal or compliance advice. We do not confirm that you meet your licence conditions. You stay responsible for compliance; ask your lawyer or compliance adviser.</span><span class="z">本服務並非法律或合規意見，亦不會確認貴公司是否符合牌照條件。合規責任仍由貴公司承擔；法律及合規問題請諮詢律師或合規顧問。</span></p>
+</div></section>
+
+<section class="band alt" id="who"><div class="wrap who">
+  <div class="card"><b>John Chan</b><span><span class="e">Founder, BellmanLoop</span><span class="z">BellmanLoop 創辦人</span></span></div>
+  <div>
+    <h2><span class="e">Who you deal with</span><span class="z">由誰負責</span></h2>
+    <p><span class="e">About 10 years of fraud and credit risk work for consumer lending and payments. One person does the work, from the note to the monthly review.</span><span class="z">約10年消費貸款及支付業務的欺詐及信貸風險經驗。由摘要到每月檢討，都由同一人親自負責。</span></p>
+    <p><span class="e">BellmanLoop is a new practice. We work remotely from Singapore. We have no Hong Kong clients yet, so we name none. That is why the first note is free, and why you can stop after any step.</span><span class="z">BellmanLoop 是新成立的業務，在新加坡遙距工作。我們暫時未有香港客戶，所以不列客戶名稱；因此第一份摘要免費，每一步之後都可以停。</span></p>
   </div>
 </div></section>
 
-<section class="band alt"><div class="wrap">
+<section class="band"><div class="wrap">
   <h2><span class="e">What we do, and what we do not do</span><span class="z">我們做甚麼，不做甚麼</span></h2>
   <div class="scope">
     <ul class="yes">
-      <li><b>✓</b><span><span class="e">Approval cut-offs, first-loan limits and income rules</span><span class="z">批核界線、首筆貸款額度及入息規則</span></span></li>
-      <li><b>✓</b><span><span class="e">Fraud and early-default rules in the same card</span><span class="z">防詐騙及早期違約規則一併納入</span></span></li>
-      <li><b>✓</b><span><span class="e">Work with any CDS bureau, full or simplified report</span><span class="z">適用於任何信資通信貸資料服務機構，完整或簡化報告皆可</span></span></li>
-      <li><b>✓</b><span><span class="e">A reason in each loan file, for your own records</span><span class="z">每份貸款檔案寫明理由，供您存檔</span></span></li>
+      <li><b>✓</b><span><span class="e">Approval rules, first-loan limits and income rules</span><span class="z">批核準則、首筆貸款上限及收入規則</span></span></li>
+      <li><b>✓</b><span><span class="e">Fraud and early-default checks in the same rules</span><span class="z">防欺詐及早期拖欠查核一併納入</span></span></li>
+      <li><b>✓</b><span><span class="e">Work with either CDS credit reference agency, full or simplified report</span><span class="z">兩間信資通信貸資料服務機構的報告都可配合，完整或簡化報告皆可</span></span></li>
+      <li><b>✓</b><span><span class="e">A reason in each loan file, for your own records</span><span class="z">每份貸款檔案寫明理由，供貴公司存檔</span></span></li>
     </ul>
     <ul class="no">
-      <li><b>✕</b><span><span class="e">Licence applications or filings with the Registry</span><span class="z">牌照申請或向註冊處提交文件</span></span></li>
+      <li><b>✕</b><span><span class="e">Legal or compliance advice, licence applications or filings</span><span class="z">法律或合規意見、牌照申請或提交文件</span></span></li>
       <li><b>✕</b><span><span class="e">Data upload, file conversion or IT systems</span><span class="z">資料上載、檔案轉換或資訊科技系統</span></span></li>
-      <li><b>✕</b><span><span class="e">Selling credit reports or scores</span><span class="z">出售信貸報告或評分</span></span></li>
+      <li><b>✕</b><span><span class="e">Selling credit reports, scores or software</span><span class="z">出售信貸報告、評分或軟件</span></span></li>
       <li><b>✕</b><span><span class="e">Fees per loan or a share of revenue</span><span class="z">按每筆貸款收費或分成</span></span></li>
     </ul>
   </div>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="band alt"><div class="wrap">
   <h2><span class="e">Questions</span><span class="z">常見問題</span></h2>
   <div class="faq">
     <div>
-      <details open><summary><span class="e">Do we need a new system?</span><span class="z">需要購買新系統嗎？</span></summary><p><span class="e">No. The card works in the system or spreadsheet you use now.</span><span class="z">不需要。批核卡可配合您現有的系統或試算表使用。</span></p></details>
-      <details><summary><span class="e">What data do you need?</span><span class="z">需要甚麼數據？</span></summary><p><span class="e">An anonymised loan-level export under a data agreement. No names or contact details. We keep nothing after the work ends.</span><span class="z">在資料協議下提供已去除身份的逐筆貸款資料，無需姓名或聯絡資料。工作完成後我們不保留任何資料。</span></p></details>
-      <details><summary><span class="e">We are small. Is our data enough?</span><span class="z">我們規模小，數據足夠嗎？</span></summary><p><span class="e">If you have few bad loans, we start from market default rates and capped first loans, and we say which parts are not yet proven.</span><span class="z">如壞帳數目不多，我們會以市場違約率及首筆貸款限額作起點，並說明哪些部分仍未證實。</span></p></details>
+      <details open><summary><span class="e">Why is the note free? What is the catch?</span><span class="z">摘要為何免費？有甚麼條件？</span></summary><p><span class="e">It shows how we work. You give us no data and no call is needed. Most firms will stop there. That is fine.</span><span class="z">讓您先看我們的做法。不需提供任何資料，也不用開會。大部分公司到此為止，沒有問題。</span></p></details>
+      <details><summary><span class="e">Where does our loan data go?</span><span class="z">我們的貸款數據會去哪裏？</span></summary><p><span class="e">Only in step 2, and only if you agree: an export with no names, ID numbers or contact details, under a written data agreement. We work on it in Singapore and delete it when the work ends.</span><span class="z">只在第2步、並經貴公司同意才需要：不含姓名、身份證號碼及聯絡資料的貸款資料，並簽訂書面資料協議。資料在新加坡處理，工作完成後刪除。</span></p></details>
+      <details><summary><span class="e">Our credit reference agency already offers tools.</span><span class="z">信貸資料機構已有提供工具。</span></summary><p><span class="e">The agency sells the report. We do not sell data or systems. We write the rules that use the report, and we work with either agency.</span><span class="z">信貸資料機構賣的是報告。我們不賣數據或系統，只寫出使用報告的準則，兩間機構的報告都可配合。</span></p></details>
     </div>
     <div>
-      <details><summary><span class="e">Do you deal with the Registry for us?</span><span class="z">你們會代我們與註冊處聯絡嗎？</span></summary><p><span class="e">No. We give you the rules and the written reasons for your own policy and records.</span><span class="z">不會。我們提供規則及書面理由，供您的政策及紀錄使用。</span></p></details>
-      <details><summary><span class="e">Who does the work?</span><span class="z">由誰負責？</span></summary><p><span class="e">One senior risk lead with about 10 years of fraud and credit risk work at scale. No junior hand-off.</span><span class="z">由一位擁有約10年大規模防詐騙及信貸風險經驗的資深人員親自負責，不轉交初級同事。</span></p></details>
-      <details><summary><span class="e">Is this legal advice?</span><span class="z">這是法律意見嗎？</span></summary><p><span class="e">No. We work on credit decisions and risk numbers. For legal questions, ask your lawyer.</span><span class="z">不是。我們處理信貸決策及風險數字。法律問題請諮詢您的律師。</span></p></details>
+      <details><summary><span class="e">Do we need a new system?</span><span class="z">需要購買新系統嗎？</span></summary><p><span class="e">No. The rules work in the system or spreadsheet you use now.</span><span class="z">不需要。準則可配合貴公司現有的系統或試算表使用。</span></p></details>
+      <details><summary><span class="e">We are small. Is our data enough?</span><span class="z">我們規模小，數據足夠嗎？</span></summary><p><span class="e">If you have few bad loans, we start from market default rates and small first loans, and we say which parts are not yet proven.</span><span class="z">如壞帳數目不多，我們會以市場違約率及較低的首筆貸款作起點，並說明哪些部分仍未證實。</span></p></details>
+      <details><summary><span class="e">How much does it cost?</span><span class="z">收費多少？</span></summary><p><span class="e">The note is free. Steps 2 and 3 have a fixed fee, agreed in writing before work starts. Nothing is charged per loan.</span><span class="z">摘要免費。第2及第3步固定收費，開始前以書面議定，不按每筆貸款收費。</span></p></details>
     </div>
   </div>
-  <p class="src"><span class="e">Sources: Companies Registry guidelines on licensing conditions (Apr 2026), paras 93-105 and Annex 8; LegCo Financial Affairs Panel paper (Apr 2026), paras 16-19.</span><span class="z">資料來源：公司註冊處《牌照條件指引》（2026年4月）第93至105段及附件8；立法會財經事務委員會文件（2026年4月）第16至19段。</span></p>
+  <p class="src"><span class="e">Sources: Companies Registry, <a href="https://www.cr.gov.hk/en/publications/docs/Conditions_ML_e_Apr2026.pdf">Guideline on Licensing Conditions of Money Lenders Licence</a> (Apr 2026), paras 86-107 and Annex 8; LegCo Panel on Financial Affairs paper (Apr 2026), paras 16-19.</span><span class="z">資料來源：公司註冊處<a href="https://www.cr.gov.hk/tc/publications/docs/Conditions_ML_c_Apr2026.pdf">《有關放債人牌照的牌照條件指引》</a>（2026年4月）第86至107段及附件8；立法會財經事務委員會文件（2026年4月）第16至19段。</span></p>
 </div></section>
 </div>
 
 <section class="band" id="contact"><div class="wrap">
   <div class="cta">
-    <div><h2><span class="e">Ask for your free one-page note</span><span class="z">索取免費一頁筆記</span></h2><p><span class="e">Tell us your firm's name. We send the note within one week, from public facts only.</span><span class="z">告訴我們貴公司名稱，我們會在一星期內以公開資料寄上筆記。</span></p></div>
-    <div><a class="btn p" href="mailto:john@bellmanloop.com?subject=CDS%20note"><span class="e">Email us</span><span class="z">電郵聯絡</span></a><span class="addr">john@bellmanloop.com</span><span class="addr">+65 8960 8810</span></div>
+    <div><h2><span class="e">Ask for the free one-page note</span><span class="z">索取免費一頁分析摘要</span></h2><p><span class="e">Reply "note" to our email, or email us your firm's name. You get one page within a week. No call, no fee, and we ask for no data.</span><span class="z">回覆我們的電郵「要」，或電郵告知貴公司名稱。一星期內收到一頁摘要。不用開會，不收費，不需提供任何資料。</span></p></div>
+    <div><a class="btn p" id="mail" href="mailto:john@bellmanloop.com?subject=One-page%20note"><span class="e">Email us</span><span class="z">電郵聯絡</span></a><span class="addr">john@bellmanloop.com</span><span class="addr">+65 8960 8810</span></div>
   </div>
 </div></section>
 
-<section class="band alt" id="privacy"><div class="wrap" style="max-width:820px;margin-inline:0">
+<section class="band alt" id="privacy"><div class="wrap priv">
   <h2><span class="e">Privacy notice</span><span class="z">私隱聲明</span></h2>
-  <p class="e">BellmanLoop runs this site. We do not use cookies, trackers or analytics. If you email us, we use your name, email and message only to answer you and to send the note you ask for. We do not sell or share them. If we wrote to you first, we found your firm on the Companies Registry list of licensed money lenders; reply "no" and we will not contact you again. We delete contact details 6 months after our last email if there is no reply. To see, correct or delete your data, email john@bellmanloop.com.</p>
-  <p class="z">本網站由 BellmanLoop 營運。我們不使用 cookies、追蹤或分析工具。如您電郵聯絡我們，我們只會用您的姓名、電郵及訊息內容回覆您及寄上您索取的筆記，不會出售或轉交他人。如我們先聯絡您，資料來自公司註冊處的持牌放債人名單；回覆「不用」，我們便不再聯絡。如無回覆，我們會在最後一封電郵後6個月刪除聯絡資料。如需查閱、更正或刪除資料，請電郵 john@bellmanloop.com。</p>
+  <p class="e">BellmanLoop is run by John Chan from Singapore, and your data is kept outside Hong Kong. This site sets no cookies, has no analytics and loads nothing from other sites. If you email us, we use your name, email and message only to answer you and to send the note. Our email provider stores them for us; we give them to no one else. If we wrote to you first: we found your firm on the Companies Registry's public list of licensed money lenders and your address on your firm's public website. Reply "unsubscribe" and we stop within 10 working days. We delete contact details 6 months after our last email if you do not reply. To see or correct your data, or to ask us to delete it, write to John Chan at john@bellmanloop.com.</p>
+  <p class="z">BellmanLoop 由 John Chan 在新加坡營運，資料存放於香港以外。本網站不設 cookies、不設分析工具，亦不從其他網站載入內容。如您電郵聯絡我們，我們只會用您的姓名、電郵及訊息回覆您及寄上摘要；資料由我們的電郵服務供應商代為儲存，不會交予其他人。如我們先聯絡您：貴公司名稱來自公司註冊處公開的持牌放債人名單，電郵地址來自貴公司網站。回覆「取消」，我們會在10個工作天內停止聯絡。如無回覆，最後一封電郵後6個月刪除聯絡資料。查閱、更正或要求刪除資料，請電郵 john@bellmanloop.com 聯絡 John Chan。</p>
 </div></section>
+
 <footer class="band"><div class="wrap"><span>© 2026 BellmanLoop</span><a href="#privacy"><span class="e">Privacy notice</span><span class="z">私隱聲明</span></a></div></footer>
 
 <script>
@@ -274,31 +277,37 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 const $=id=>document.getElementById(id);
 const root=document.documentElement;
 const views=[...document.querySelectorAll('[data-view]')];
-const route=()=>{const h=location.hash.slice(1);let v=views.find(x=>x.dataset.view===h);if(!v&&h&&h!=='contact'&&h!=='privacy')v=views.find(x=>x.querySelector('#'+CSS.escape(h)));if(!v)v=document.querySelector('[data-view].on')||views[0];views.forEach(x=>x.classList.toggle('on',x===v));document.querySelectorAll('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===v.dataset.view));const t=h&&v.dataset.view!==h&&document.getElementById(h);if(t)t.scrollIntoView();};
+const shared=['contact','privacy'];
+const titles={home:{en:'BellmanLoop: credit and fraud decision rules for lenders',zh:'BellmanLoop：放債機構信貸及防欺詐決策準則'},'hk-cds':{en:'BellmanLoop: approval rules for Hong Kong money lenders',zh:'BellmanLoop：香港放債人批核準則'}};
+let lang='en';
+const route=()=>{const h=location.hash.slice(1);let v=views.find(x=>x.dataset.view===h);if(!v&&h&&!shared.includes(h))v=views.find(x=>x.querySelector('#'+CSS.escape(h)));if(!v)v=document.querySelector('[data-view].on')||views[0];views.forEach(x=>x.classList.toggle('on',x===v));document.querySelectorAll('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===v.dataset.view));document.title=titles[v.dataset.view][lang];const t=h&&v.dataset.view!==h&&document.getElementById(h);if(t)t.scrollIntoView();};
 window.addEventListener('hashchange',()=>{route();if(views.some(v=>v.dataset.view===location.hash.slice(1)))window.scrollTo(0,0);});
-route();
-let lang='en';try{lang=localStorage.getItem('bl-lang')||'en'}catch(e){}
-const setLang=l=>{lang=l;root.dataset.l=l;root.lang=l==='zh'?'zh-Hant-HK':'en';$('lang').textContent=l==='zh'?'English':'中文';try{localStorage.setItem('bl-lang',l)}catch(e){}calc();};
+let q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+let saved=null;try{saved=localStorage.getItem('bl-lang')}catch(e){}
+lang=(q==='zh'||q==='en')?q:(saved||((navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en'));
+const setLang=l=>{lang=l;root.dataset.l=l;root.lang=l==='zh'?'zh-Hant-HK':'en';$('lang').textContent=l==='zh'?'English':'中文';$('mail').href='mailto:john@bellmanloop.com?subject='+encodeURIComponent(l==='zh'?'索取一頁分析摘要':'One-page note')+'&body='+encodeURIComponent(l==='zh'?'公司名稱：\n':'Firm name:\n');try{localStorage.setItem('bl-lang',l)}catch(e){}route();calc();};
 $('lang').addEventListener('click',()=>setLang(lang==='zh'?'en':'zh'));
-const hk=n=>'HK$'+Math.round(n).toLocaleString('en-HK');
-const pmt=(a,m,apr)=>{const r=apr/1200;return r?a*r/(1-(1+r)**(-m)):a/m;};
+const hk=n=>'HK$'+Math.floor(n).toLocaleString('en-HK');
+const num=(id,lo,hi)=>{let v=+$(id).value;if(!isFinite(v))v=0;return Math.min(hi,Math.max(lo,v));};
+/* Annex 8 examples: repayment = P x (1 + rate/12 x (n+1)/2) / n */
+const fac=(m,apr)=>(1+apr/1200*(m+1)/2)/m;
 const calc=()=>{
-  const inc=+$('inc').value||0,oth=+$('oth').value||0,amt=+$('amt').value||0,m=Math.max(1,Math.round(+$('term').value||1)),apr=+$('apr').value||0;
+  const inc=num('inc',0,1e9),oth=num('oth',0,1e9),amt=num('amt',0,1e9),m=Math.round(num('term',1,360)),apr=num('apr',0,48);
   const zh=lang==='zh';
   const cap=inc<=0?null:inc<=6000?.35:inc<=12000?.40:null;
-  const p=pmt(amt,m,apr),dsr=inc>0?(oth+p)/inc:0;
-  $('dsr').textContent=inc>0?(dsr*100).toFixed(1)+'%':'–';
+  const p=amt*fac(m,apr),dsr=inc>0?(oth+p)/inc:0;
+  $('dsr').textContent=inc>0?(Math.floor(dsr*1000)/10).toFixed(1)+'%':'–';
   $('capv').textContent=cap?Math.round(cap*100)+'%':(zh?'不適用':'None');
   const bar=$('bar'),scale=.8;
   bar.style.width=Math.min(100,dsr/scale*100)+'%';
   const ver=$('ver');
-  if(!cap){$('cap').style.display='none';bar.classList.remove('over');$('max').textContent='–';ver.className='verdict na';ver.textContent=inc>12000?(zh?'月入超過HK$12,000：比率上限不適用，但仍須評估負擔能力。注意申報入息是否屬實。':'Income over HK$12,000: no DSR cap, but an affordability check is still needed. Check that the stated income is true.'):(zh?'請輸入每月入息。':'Enter a monthly income.');return;}
+  if(!cap){$('cap').style.display='none';bar.classList.remove('over');$('max').textContent='–';ver.className='verdict na';ver.textContent=inc>12000?(zh?'每月收入超過HK$12,000：比率上限不適用，但仍須評估負擔能力，並須有收入依據。':'Income over HK$12,000: the DSR cap does not apply, but you must still assess affordability and keep the basis for the income.'):(zh?'請輸入每月收入。':'Enter a monthly income.');return;}
   $('cap').style.display='';$('cap').style.left=Math.min(100,cap/scale*100)+'%';
-  const room=cap*inc-oth,r=apr/1200,maxA=room<=0?0:(r?room*(1-(1+r)**(-m))/r:room*m);
+  const room=cap*inc-oth,maxA=room<=0?0:room/fac(m,apr);
   $('max').textContent=hk(maxA);
   const over=dsr>cap;bar.classList.toggle('over',over);
   ver.className='verdict '+(over?'bad':'ok');
-  ver.textContent=over?(zh?`超出上限：每月總供款${hk(oth+p)}，上限${hk(cap*inc)}。在${m}個月期下，最高可批${hk(maxA)}。`:`Over the cap: total repayment ${hk(oth+p)} a month against a limit of ${hk(cap*inc)}. At ${m} months, the largest loan that fits is ${hk(maxA)}.`):(zh?`符合上限：每月總供款${hk(oth+p)}，上限${hk(cap*inc)}。`:`Inside the cap: total repayment ${hk(oth+p)} a month against a limit of ${hk(cap*inc)}.`);
+  ver.textContent=over?(zh?`超出上限：每月總還款${hk(oth+p)}，上限${hk(cap*inc)}。按規定不可批出這筆貸款。`:`Over the cap: total repayment ${hk(oth+p)} a month against a limit of ${hk(cap*inc)}. This loan must not be granted.`):(zh?`未超出上限：每月總還款${hk(oth+p)}，上限${hk(cap*inc)}。單憑這點不足以批核，仍須評估負擔能力。`:`Within the cap: total repayment ${hk(oth+p)} a month against a limit of ${hk(cap*inc)}. This alone is not enough to approve. You must still assess affordability.`);
 };
 ['inc','oth','amt','term','apr'].forEach(id=>$(id).addEventListener('input',calc));
 setLang(lang);
