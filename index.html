@@ -89,7 +89,9 @@ details p{margin:10px 0 0;color:var(--ink2)}
 .cta{background:#0B0E14;color:#E8EBF0;border-radius:14px;padding:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
 .cta h2{color:#fff}.cta p{margin:0;opacity:.88;max-width:40em}
 .cta .btn.p{background:#fff;color:#0B0E14}
-.addr{display:block;margin-top:10px;font-size:14px;opacity:.85}
+.addr{display:block;margin-top:10px;font-size:14px;opacity:.85;user-select:all}
+.cta .copy{margin-left:8px;background:transparent;color:#fff;border-color:#4A5262}
+@media(max-width:600px){.cta .copy{margin:8px 0 0}}
 .src{font-size:13px;color:var(--mut);margin-top:18px}
 .prod{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--bg);display:flex;flex-direction:column;gap:10px;max-width:560px}
 .prod .tag{font-size:13px;font-weight:700;color:var(--acc)}
@@ -263,7 +265,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section class="band" id="contact"><div class="wrap">
   <div class="cta">
     <div><h2><span class="e">Ask for the free one-page note</span><span class="z">索取免費一頁分析摘要</span></h2><p><span class="e">Reply "note" to our email, or email us your firm's name. You get one page within a week. No call, no fee, and we ask for no data.</span><span class="z">回覆我們的電郵「要」，或電郵告知貴公司名稱。一星期內收到一頁摘要。不用開會，不收費，不需提供任何資料。</span></p></div>
-    <div><a class="btn p" id="mail" href="mailto:john@bellmanloop.com?subject=One-page%20note"><span class="e">Email us</span><span class="z">電郵聯絡</span></a><span class="addr">john@bellmanloop.com</span><span class="addr">+65 8960 8810</span></div>
+    <div><a class="btn p" id="mail" href="mailto:john@bellmanloop.com?subject=One-page%20note"><span class="e">Email us</span><span class="z">電郵聯絡</span></a><button class="btn s copy" id="copy" type="button" data-a="john@bellmanloop.com"><span class="e">Copy email address</span><span class="z">複製電郵地址</span></button><span class="addr">john@bellmanloop.com</span><span class="addr">+65 8960 8810</span></div>
   </div>
 </div></section>
 
@@ -313,6 +315,7 @@ const calc=()=>{
   ver.textContent=over?(zh?`超出上限：每月總還款${hk(oth+p)}，上限${hk(cap*inc)}。按規定不可批出這筆貸款。`:`Over the cap: total repayment ${hk(oth+p)} a month against a limit of ${hk(cap*inc)}. This loan must not be granted.`):(zh?`未超出上限：每月總還款${hk(oth+p)}，上限${hk(cap*inc)}。單憑這點不足以批核，仍須評估負擔能力。`:`Within the cap: total repayment ${hk(oth+p)} a month against a limit of ${hk(cap*inc)}. This alone is not enough to approve. You must still assess affordability.`);
 };
 ['inc','oth','amt','term','apr'].forEach(id=>$(id).addEventListener('input',calc));
+$('copy').addEventListener('click',async()=>{const b=$('copy'),a=b.dataset.a;let ok=false;try{await navigator.clipboard.writeText(a);ok=true}catch(e){const t=document.createElement('textarea');t.value=a;document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(e2){}t.remove();}b.innerHTML=ok?(lang==='zh'?'已複製':'Copied'):a;setTimeout(()=>{b.innerHTML='<span class="e">Copy email address</span><span class="z">複製電郵地址</span>'},2500);});
 setLang(lang);
 }
 </script>
