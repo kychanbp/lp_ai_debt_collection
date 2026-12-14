@@ -56,6 +56,14 @@ h3{font-size:18.5px;line-height:1.35;margin:0 0 6px;font-weight:750}
 .out div{background:#11161D;border:1px solid #262C36;border-radius:8px;padding:10px 12px}
 .out small{display:block;font-size:12px;color:#9AA3B2;line-height:1.35}
 .out b{font-size:20px;color:#fff}
+.qz{list-style:none;margin:0;padding:0 6px 0 0;display:grid;gap:10px;counter-reset:q;max-height:360px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#333B48 transparent}
+.qz li{counter-increment:q;background:#11161D;border:1px solid #262C36;border-radius:8px;padding:10px 12px}
+.qz p{margin:0 0 8px;font-size:14.5px;color:#E8EBF0;font-weight:600}
+.qz p:before{content:counter(q) ". ";color:#6FB7E6}
+.qz label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:#C5CBD5;padding:4px 0;cursor:pointer;line-height:1.45}
+.qz input{margin-top:3px;accent-color:#6FB7E6}
+.qz .why{display:none;margin-top:8px;font-size:13px;line-height:1.5;padding:8px 10px;border-radius:6px}
+.qz li.ok .why{display:block;background:#0E2A1B;color:#8FE3B0}.qz li.bad .why{display:block;background:#2E1414;color:#FFAAA3}
 .verdict{margin-top:14px;padding:12px 14px;border-radius:8px;font-weight:600;font-size:15px}
 .verdict.ok{background:#0E2A1B;color:#8FE3B0}.verdict.bad{background:#2E1414;color:#FFAAA3}.verdict.na{background:#14222E;color:#B7DAF2}
 .calc .fine{font-size:12.5px;color:#9AA3B2;margin:12px 0 0;line-height:1.5}
@@ -66,6 +74,7 @@ h3{font-size:18.5px;line-height:1.35;margin:0 0 6px;font-weight:750}
 .pain .we{background:var(--acc-bg);border-radius:8px;padding:12px 14px;font-size:15px}
 .ex{font-size:14px;border-left:3px solid var(--acc);padding:6px 0 6px 12px;color:var(--ink2)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.steps.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .step{border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
 .step ul{margin:0;padding-left:18px;color:var(--ink2);font-size:15.5px;display:grid;gap:6px}
 .step .t{margin-top:auto;display:flex;gap:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
@@ -94,7 +103,8 @@ details p{margin:10px 0 0;color:var(--ink2)}
 .cta .copy{margin-left:8px;background:transparent;color:#fff;border-color:#4A5262}
 @media(max-width:600px){.cta .copy{margin:8px 0 0}}
 .src{font-size:13px;color:var(--mut);margin-top:18px}
-.prod{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--bg);display:flex;flex-direction:column;gap:10px;max-width:560px}
+.prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.prod{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
 .prod .tag{font-size:13px;font-weight:700;color:var(--acc)}
 .prod p{margin:0;color:var(--ink2)}
 .prod .btn{align-self:flex-start}
@@ -106,7 +116,7 @@ details p{margin:10px 0 0;color:var(--ink2)}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 [data-view]{display:none}[data-view].on{display:block}
-@media(max-width:900px){.hero,.pains,.faq,.scope,.who{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.hero,.pains,.faq,.scope,.who{grid-template-columns:minmax(0,1fr)}.steps,.steps.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav a.l,nav .btn{display:none}.cta{grid-template-columns:minmax(0,1fr)}.out{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.in,.loop{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 </style>
@@ -116,6 +126,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <a class="logo" href="#home"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 8a4 4 0 1 0 4-4" stroke="#6FB7E6" stroke-width="2.2" stroke-linecap="round"/><circle cx="8" cy="4" r="1.8" fill="#fff"/></svg></i>BellmanLoop</a>
   <a class="l" href="#home" data-nav="home"><span class="e">Company</span><span class="z">公司</span></a>
   <a class="l" href="#hk-cds" data-nav="hk-cds"><span class="e">Hong Kong money lenders</span><span class="z">香港放債人</span></a>
+  <a class="l" href="#ke-lenders" data-nav="ke-lenders"><span class="e">Kenya digital lenders</span><span class="z">肯尼亞數碼貸款機構</span></a>
   <button class="lang" id="lang" type="button" aria-label="Switch language">中文</button>
   <a class="btn p" href="#contact"><span class="e">Contact</span><span class="z">聯絡我們</span></a>
 </nav>
@@ -137,13 +148,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </div></header>
 <section class="band alt"><div class="wrap">
   <h2><span class="e">Products</span><span class="z">產品</span></h2>
-  <p class="sub"><span class="e">One product for each market, built around a dated rule change.</span><span class="z">每個市場一項產品，針對有明確生效日期的規例改變。</span></p>
+  <p class="sub"><span class="e">One product line for each market, built around a dated rule change or a known loss.</span><span class="z">每個市場一條產品線，針對有明確生效日期的規例改變或已知的損失。</span></p>
+  <div class="prods">
   <article class="prod">
     <span class="tag"><span class="e">Hong Kong · licensed money lenders</span><span class="z">香港・持牌放債人</span></span>
     <h3><span class="e">Approval rules for the DSR cap and CDS</span><span class="z">還款佔入息比率上限及信資通批核準則</span></h3>
     <p><span class="e">For the debt servicing ratio cap (in force since 1 Aug 2026) and Credit Data Smart reports (planned from 1 Jun 2027).</span><span class="z">配合還款佔入息比率上限（2026年8月1日起生效）及信資通報告（計劃2027年6月1日起）。</span></p>
     <a class="btn p" href="#hk-cds"><span class="e">Open</span><span class="z">查看</span></a>
   </article>
+  <article class="prod">
+    <span class="tag"><span class="e">Kenya · digital credit providers</span><span class="z">肯尼亞・數碼貸款機構</span></span>
+    <h3><span class="e">Risk team training on your own loans</span><span class="z">以貴公司貸款數據培訓風險團隊</span></h3>
+    <p><span class="e">For CBK-licensed digital lenders that cannot hire enough fraud and credit analysts. Live online programmes that end with rules your firm owns.</span><span class="z">為未能聘請足夠欺詐及信貸分析員的肯尼亞持牌數碼貸款機構而設。網上實時課程，完成時貴公司擁有自己的準則。</span></p>
+    <a class="btn p" href="#ke-lenders"><span class="e">Open</span><span class="z">查看</span></a>
+  </article>
+  </div>
 </div></section>
 </div>
 
@@ -263,16 +282,118 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </div></section>
 </div>
 
+<!-- ============ KENYA PRODUCT ============ -->
+<div data-view="ke-lenders">
+<header class="band"><div class="wrap hero" style="align-items:start">
+  <div>
+    <h1>Fraud and credit analysts are hard to hire in Kenya. Train the team you have, on your own loans.</h1>
+    <p class="lead">For CBK-licensed digital lenders and other credit providers in Kenya. A practitioner trains your analysts to make credit and fraud decisions, using your own loan data. Each person leaves with rules your firm can use the next day.</p>
+    <div class="row"><a class="btn p" href="#contact">Ask for the free team skills check</a><a class="btn s" href="#ke-offer">See the programmes</a></div>
+    <div class="facts">
+      <div><b>Hard to fill</b><span>fraud risk is one of the hardest fintech roles to hire in Africa, and skilled risk staff often leave for foreign firms</span></div>
+      <div><b>281</b><span>licensed digital credit providers, from 900+ applications; since Dec 2024 BNPL lenders need a CBK licence too</span></div>
+      <div><b>83%</b><span>of digital loans under KES 1,000 were not repaid in 2024 (CBK data). Small decisions add up</span></div>
+    </div>
+  </div>
+  <div class="calc quiz" aria-label="Sample skills check">
+    <h3>Sample skills check: 5 of the 20 questions</h3>
+    <p class="note">Try five. Scroll for more. Nothing leaves your browser.</p>
+    <ol class="qz" id="qz"></ol>
+    <div class="verdict na" id="qres">Answer all 5 for your score.</div>
+  </div>
+</div></header>
+
+<section class="band alt"><div class="wrap">
+  <h2>Why train with a practitioner</h2>
+  <p class="sub">Most risk courses teach theory to one person at a time. Your team needs to decide who to lend to, how much, and who is a fraudster, this week.</p>
+  <div class="pains">
+    <article class="pain"><span class="n">1</span><h3>Taught by someone who does the job</h3>
+      <p>About 10 years of credit underwriting and anti-fraud work in consumer lending and payments, both sides of the same loss. Hiring, training and reviewing risk analysts is part of that work.</p></article>
+    <article class="pain"><span class="n">2</span><h3>Built for markets like Kenya</h3>
+      <p>Experience in markets where most borrowers have thin credit files, borrow small amounts on their phones, and repay through mobile wallets. The examples fit your book, not a large bank's.</p></article>
+    <article class="pain"><span class="n">3</span><h3>Decisions, not theory</h3>
+      <p>The goal of risk work is profit, not the lowest default rate. Every lesson ends in a decision: approve, lower the limit, decline, or flag as fraud, with the reason written down.</p>
+      <div class="ex">Example: "fraud is a labelling problem before it is a detection problem". Your team first agrees what to call fraud, then builds checks.</div></article>
+    <article class="pain"><span class="n">4</span><h3>On your own loans</h3>
+      <p>Exercises use an anonymised extract of your own loans. The final project is your firm's own first-loan limit table and fraud checks, reviewed before they go live.</p>
+      <div class="we">See how John explains risk methods: <a href="https://www.zhizhi-gewu.com/t/risk" target="_blank" rel="noopener">articles on credit and fraud risk</a>.</div></article>
+  </div>
+</div></section>
+
+<section class="band" id="ke-offer"><div class="wrap">
+  <h2>Start with a free skills check. Pick one programme.</h2>
+  <p class="sub">All sessions are live and online, for your staff only. A fixed fee for each programme, agreed in writing before it starts. No per-loan fees.</p>
+  <div class="steps two">
+    <article class="step"><h3>1. Team skills check</h3>
+      <ul><li>A 20-question online quiz for each analyst (30 minutes)</li><li>A one-page note: what the team can do now, and the 3 biggest gaps</li><li>No data and no call needed</li></ul>
+      <div class="t"><div><small>Time</small>1 week</div><div><small>Fee</small><span class="free">Free</span></div></div></article>
+    <article class="step"><h3>2. Risk team foundations</h3>
+      <ul><li>4 weeks, 8 live sessions of 90 minutes, 4 to 10 staff</li><li>Breakeven and pricing; metrics that do not mislead (approval rate, first-payment default, vintage, roll rate, precision and false positives)</li><li>First-loan limits and step-ups; fraud labels and checks (stolen ID, SIM swap, mule accounts)</li><li>Safe rule tests; collections and CRB notice timeline</li><li>Final project: your own limit table and 5 fraud checks, reviewed</li></ul>
+      <div class="t"><div><small>Time</small>4 weeks</div><div><small>Fee</small><span class="price">Fixed, quoted after the skills check</span></div></div></article>
+    <article class="step"><h3>3. First risk analyst track</h3>
+      <ul><li>For a new or first risk hire, 12 weeks</li><li>Weekly 1-to-1 session on real decisions from your book</li><li>Review of each rule change the analyst proposes</li><li>A written rule book the firm keeps when people move on</li></ul>
+      <div class="t"><div><small>Time</small>12 weeks</div><div><small>Fee</small><span class="price">Fixed, quoted after the skills check</span></div></div></article>
+    <article class="step"><h3>4. Monthly risk clinic</h3>
+      <ul><li>One 90-minute session a month for the team</li><li>Your team brings cases and rule changes; we review them together</li><li>Monthly chart pack: first-payment default, vintage, fraud split</li></ul>
+      <div class="t"><div><small>Time</small>Monthly</div><div><small>Fee</small><span class="price">Fixed monthly, quoted after the skills check</span></div></div></article>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap who">
+  <div class="card"><b>John</b><span>Founder, BellmanLoop</span></div>
+  <div>
+    <h2>Who teaches</h2>
+    <p>John runs every session himself. About 10 years in fraud and credit risk for consumer lending and payments, and a long habit of writing up the methods in plain language.</p>
+    <p>BellmanLoop is a new credit risk practice. The skills check is free, so you see the approach before you decide. Each programme has a fixed fee, and you can stop after any one.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>What the programmes do, and do not do</h2>
+  <div class="scope">
+    <ul class="yes">
+      <li><b>✓</b><span>Teach credit and fraud decisions on your own loan data</span></li>
+      <li><b>✓</b><span>Leave your firm with written rules and a rule book it owns</span></li>
+      <li><b>✓</b><span>Explain the CBK rules that shape credit decisions (CRB listing floor, notice period)</span></li>
+      <li><b>✓</b><span>Live sessions for your staff only, online</span></li>
+    </ul>
+    <ul class="no">
+      <li><b>✕</b><span>An accredited certificate (you get a completion letter and the project)</span></li>
+      <li><b>✕</b><span>Legal or compliance training, or filings with CBK</span></li>
+      <li><b>✕</b><span>Recruitment or staff placement</span></li>
+      <li><b>✕</b><span>Selling scores, data or software</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Questions</h2>
+  <div class="faq">
+    <div>
+      <details open><summary>Why is the skills check free?</summary><p>It shows how we work and where your team stands. No data and no call are needed. Many firms will stop there. That is fine.</p></details>
+      <details><summary>Where does our loan data go?</summary><p>Only for exercises, and only if you agree: an extract with hashed customer IDs and no names, ID numbers or phone numbers, under a written data agreement. We work on it outside Kenya and delete it when the programme ends.</p></details>
+      <details><summary>Our team is new and small.</summary><p>That is the main case. The foundations programme works for 4 people. The analyst track works for one.</p></details>
+    </div>
+    <div>
+      <details><summary>Can staff from different firms join one class?</summary><p>No. Each class is for one firm, so your data and rules stay private.</p></details>
+      <details><summary>What if our analyst leaves?</summary><p>The rule book and the decision log stay with the firm, so the next person can pick them up.</p></details>
+      <details><summary>How do we pay?</summary><p>In US dollars: half before the programme starts, half at the end. The skills check is free.</p></details>
+    </div>
+  </div>
+  <p class="src">Sources: <a href="https://allafrica.com/stories/202509010416.html">AllAfrica (Sep 2025)</a> on hard-to-fill fintech roles; <a href="https://www.thisdaylive.com/2026/05/05/why-digital-and-financial-skills-not-just-capital-will-shape-africas-next-decade/">ThisDay (May 2026)</a> on risk staff working for foreign firms; Central Bank of Kenya digital credit data for 2024 as reported by <a href="https://www.businessdailyafrica.com/bd/economy/borrowers-fail-to-repay-83pc-of-digital-loans-below-sh1000-5189888">Business Daily</a>; <a href="https://www.centralbank.go.ke/uploads/press_releases/366319113_Press%20Release%20-%20Licensing%20of%2029%20Additional%20Digital%20Credit%20Providers.pdf">CBK press release</a>; Business Laws (Amendment) Act, 2024.</p>
+</div></section>
+</div>
+
 <section class="band" id="contact"><div class="wrap">
   <div class="cta">
-    <div><h2><span class="e">Ask for the free one-page note</span><span class="z">索取免費一頁分析摘要</span></h2><p><span class="e">Reply "note" to our email, or email us your firm's name. You get one page within a week. No call, no fee, and we ask for no data.</span><span class="z">回覆我們的電郵「要」，或電郵告知貴公司名稱。一星期內收到一頁摘要。不用開會，不收費，不需提供任何資料。</span></p></div>
+    <div><h2><span class="e">Ask for the free one-page note</span><span class="z">索取免費一頁分析摘要</span></h2><p><span class="e">Reply "note" to our email, or email us your firm's name. You get one page within a week. No call, no fee, and we ask for no data. Lenders in Kenya: ask for the free team skills check.</span><span class="z">回覆我們的電郵「要」，或電郵告知貴公司名稱。一星期內收到一頁摘要。不用開會，不收費，不需提供任何資料。</span></p></div>
     <div><a class="btn p" id="mail" href="mailto:john@bellmanloop.com?subject=One-page%20note"><span class="e">Email us</span><span class="z">電郵聯絡</span></a><button class="btn s copy" id="copy" type="button" data-a="john@bellmanloop.com"><span class="e">Copy email address</span><span class="z">複製電郵地址</span></button><span class="addr">john@bellmanloop.com</span><a class="addr wa" href="https://wa.me/6589608810" target="_blank" rel="noopener">WhatsApp +65 8960 8810</a></div>
   </div>
 </div></section>
 
 <section class="band alt" id="privacy"><div class="wrap priv">
   <h2><span class="e">Privacy notice</span><span class="z">私隱聲明</span></h2>
-  <p class="e">BellmanLoop is run by John from Singapore, and your data is kept outside Hong Kong. This site sets no cookies. It uses Cloudflare Web Analytics to count visits (page, referring site, country, browser type) without cookies and without keeping your IP address. Links in our emails can carry a firm code, so we know which firm opened the page; the code names no person. If you email us, we use your name, email and message only to answer you and to send the note. Our email provider stores them for us; we give them to no one else. If we wrote to you first: we found your firm on the Companies Registry's public list of licensed money lenders and your address on your firm's public website. Reply "unsubscribe" and we stop within 10 working days. We delete contact details 6 months after our last email if you do not reply. To see or correct your data, or to ask us to delete it, write to John at john@bellmanloop.com.</p>
+  <p class="e">BellmanLoop is run by John from Singapore, and your data is kept outside Hong Kong. This site sets no cookies. It uses Cloudflare Web Analytics to count visits (page, referring site, country, browser type) without cookies and without keeping your IP address. Links in our emails can carry a firm code, so we know which firm opened the page; the code names no person. If you email us, we use your name, email and message only to answer you and to send the note. Our email provider stores them for us; we give them to no one else. If we wrote to you first: we found your firm on the Companies Registry's public list of licensed money lenders (Hong Kong) or the Central Bank of Kenya's public list of licensed lenders (Kenya), and your address on your firm's public website. Reply "unsubscribe" and we stop within 10 working days. We delete contact details 6 months after our last email if you do not reply. To see or correct your data, or to ask us to delete it, write to John at john@bellmanloop.com.</p>
   <p class="z">BellmanLoop 由 John 在新加坡營運，資料存放於香港以外。本網站不設 cookies。我們使用 Cloudflare Web Analytics 統計瀏覽次數（頁面、來源網站、國家、瀏覽器類型），不使用 cookies，亦不保存您的 IP 地址。我們電郵中的連結可能附有公司代碼，讓我們知道哪間公司瀏覽了網頁；代碼不會識別任何個人。如您電郵聯絡我們，我們只會用您的姓名、電郵及訊息回覆您及寄上摘要；資料由我們的電郵服務供應商代為儲存，不會交予其他人。如我們先聯絡您：貴公司名稱來自公司註冊處公開的持牌放債人名單，電郵地址來自貴公司網站。回覆「取消」，我們會在10個工作天內停止聯絡。如無回覆，最後一封電郵後6個月刪除聯絡資料。查閱、更正或要求刪除資料，請電郵 john@bellmanloop.com 聯絡 John。</p>
 </div></section>
 
@@ -284,7 +405,7 @@ const $=id=>document.getElementById(id);
 const root=document.documentElement;
 const views=[...document.querySelectorAll('[data-view]')];
 const shared=['contact','privacy'];
-const titles={home:{en:'BellmanLoop: credit and fraud decision rules for lenders',zh:'BellmanLoop：放債機構信貸及防欺詐決策準則'},'hk-cds':{en:'BellmanLoop: approval rules for Hong Kong money lenders',zh:'BellmanLoop：香港放債人批核準則'}};
+const titles={home:{en:'BellmanLoop: credit and fraud decision rules for lenders',zh:'BellmanLoop：放債機構信貸及防欺詐決策準則'},'hk-cds':{en:'BellmanLoop: approval rules for Hong Kong money lenders',zh:'BellmanLoop：香港放債人批核準則'},'ke-lenders':{en:'BellmanLoop: risk team training for Kenyan digital lenders',zh:'BellmanLoop: risk team training for Kenyan digital lenders'}};
 let lang='en';
 const route=()=>{const h=location.hash.slice(1);let v=views.find(x=>x.dataset.view===h);if(!v&&h&&!shared.includes(h))v=views.find(x=>x.querySelector('#'+CSS.escape(h)));if(!v)v=document.querySelector('[data-view].on')||views[0];views.forEach(x=>x.classList.toggle('on',x===v));document.querySelectorAll('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===v.dataset.view));document.title=titles[v.dataset.view][lang];const t=h&&v.dataset.view!==h&&document.getElementById(h);if(t)t.scrollIntoView();};
 window.addEventListener('hashchange',()=>{route();if(views.some(v=>v.dataset.view===location.hash.slice(1)))window.scrollTo(0,0);});
@@ -316,6 +437,20 @@ const calc=()=>{
   ver.textContent=over?(zh?`超出上限：每月總還款${hk(oth+p)}，上限${hk(cap*inc)}。按規定不可批出這筆貸款。`:`Over the cap: total repayment ${hk(oth+p)} a month against a limit of ${hk(cap*inc)}. This loan must not be granted.`):(zh?`未超出上限：每月總還款${hk(oth+p)}，上限${hk(cap*inc)}。單憑這點不足以批核，仍須評估負擔能力。`:`Within the cap: total repayment ${hk(oth+p)} a month against a limit of ${hk(cap*inc)}. This alone is not enough to approve. You must still assess affordability.`);
 };
 ['inc','oth','amt','term','apr'].forEach(id=>$(id).addEventListener('input',calc));
+const QZ=[
+ {q:'KES 1,000 loan, 15% fees, KES 60 cost, 90% lost on default. Breakeven default rate?',a:['About 9%','About 15%','About 25%'],c:0,w:'(150 − 60) ÷ (150 + 900) = 8.6%. CBK: 69% to 83% of loans this small go unpaid.'},
+ {q:'A new rule cuts approvals 60% → 50% and default 20% → 15%. Keep it?',a:['Yes, default fell','Check profit per 100 applicants first','Check the model AUC'],c:1,w:'The goal is profit, not low default. Declining good payers can lose money.'},
+ {q:'A borrower never paid one instalment. Fraud?',a:['Yes, always','No, credit default','Not known: agree the fraud label first'],c:2,w:'Fraud is a labelling problem before it is a detection problem.'},
+ {q:'A check flags 200 loans; 180 are fraud. Sales: "10% false positives is too high."',a:['Sales is right','90% is precision; the false positive rate is much lower','They are the same thing'],c:1,w:'False positive rate = good customers flagged ÷ all good customers. 20 of 20,000 = 0.1%.'},
+ {q:'KES 800 owed, 60 days late. Can you list with a CRB?',a:['Yes, after 30 days\' notice','No: KES 1,000 or less cannot be listed','Yes, any time'],c:1,w:'CBK rule: no negative data at KES 1,000 or less. The first limit must carry the risk.'}
+];
+const qz=$('qz'),ans={};
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+QZ.forEach((x,i)=>{const li=document.createElement('li');li.innerHTML='<p>'+esc(x.q)+'</p>'+x.a.map((o,k)=>'<label><input type="radio" name="q'+i+'" value="'+k+'"><span>'+esc(o)+'</span></label>').join('')+'<div class="why">'+esc(x.w)+'</div>';qz.appendChild(li);
+ li.addEventListener('change',e=>{const k=+e.target.value;ans[i]=k===x.c;li.className=ans[i]?'ok':'bad';const n=Object.keys(ans).length,sc=Object.values(ans).filter(Boolean).length,r=$('qres');
+ if(n<QZ.length){r.className='verdict na';r.textContent=sc+' right, '+(QZ.length-n)+' to go.';return;}
+ r.className='verdict '+(sc>=4?'ok':'bad');r.textContent=sc===5?'5 of 5. The monthly clinic may be enough.':sc>=3?sc+' of 5. Foundations closes these gaps.':sc+' of 5. Start with Foundations.';});});
+
 $('copy').addEventListener('click',async()=>{const b=$('copy'),a=b.dataset.a;let ok=false;try{await navigator.clipboard.writeText(a);ok=true}catch(e){const t=document.createElement('textarea');t.value=a;document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(e2){}t.remove();}b.innerHTML=ok?(lang==='zh'?'已複製':'Copied'):a;setTimeout(()=>{b.innerHTML='<span class="e">Copy email address</span><span class="z">複製電郵地址</span>'},2500);});
 setLang(lang);
 }
