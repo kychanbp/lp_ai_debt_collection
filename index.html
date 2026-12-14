@@ -66,6 +66,7 @@ h3{font-size:18.5px;line-height:1.35;margin:0 0 6px;font-weight:750}
 .pain .we{background:var(--acc-bg);border-radius:8px;padding:12px 14px;font-size:15px}
 .ex{font-size:14px;border-left:3px solid var(--acc);padding:6px 0 6px 12px;color:var(--ink2)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.steps.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .step{border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
 .step ul{margin:0;padding-left:18px;color:var(--ink2);font-size:15.5px;display:grid;gap:6px}
 .step .t{margin-top:auto;display:flex;gap:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
@@ -107,7 +108,7 @@ details p{margin:10px 0 0;color:var(--ink2)}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 [data-view]{display:none}[data-view].on{display:block}
-@media(max-width:900px){.hero,.pains,.faq,.scope,.who{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.hero,.pains,.faq,.scope,.who{grid-template-columns:minmax(0,1fr)}.steps,.steps.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav a.l,nav .btn{display:none}.cta{grid-template-columns:minmax(0,1fr)}.out{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.in,.loop{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 </style>
@@ -149,8 +150,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </article>
   <article class="prod">
     <span class="tag"><span class="e">Kenya · digital credit providers</span><span class="z">肯尼亞・數碼貸款機構</span></span>
-    <h3><span class="e">First-loan limits, step-up rules and fraud checks</span><span class="z">首筆貸款上限、加額規則及防欺詐查核</span></h3>
-    <p><span class="e">For CBK-licensed digital lenders, where most small first loans are not repaid and loans of KES 1,000 or less cannot be listed with a CRB.</span><span class="z">為肯尼亞中央銀行持牌數碼貸款機構而設：小額首筆貸款大多未能收回，KES 1,000或以下的欠款亦不可上報信貸資料機構。</span></p>
+    <h3><span class="e">Risk team training on your own loans</span><span class="z">以貴公司貸款數據培訓風險團隊</span></h3>
+    <p><span class="e">For CBK-licensed digital lenders that cannot hire enough fraud and credit analysts. Live online programmes that end with rules your firm owns.</span><span class="z">為未能聘請足夠欺詐及信貸分析員的肯尼亞持牌數碼貸款機構而設。網上實時課程，完成時貴公司擁有自己的準則。</span></p>
     <a class="btn p" href="#ke-lenders"><span class="e">Open</span><span class="z">查看</span></a>
   </article>
   </div>
@@ -277,18 +278,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <div data-view="ke-lenders">
 <header class="band"><div class="wrap hero">
   <div>
-    <h1>Small loans do not come back, and you cannot list them. Who gets a first loan, and how fast does the limit grow?</h1>
-    <p class="lead">For CBK-licensed digital credit providers and other non-deposit-taking lenders in Kenya. We set your first-loan limits, step-up rules and fraud checks from your own past loans, and we train your team to run them.</p>
-    <div class="row"><a class="btn p" href="#contact">Ask for the free one-page note</a><a class="btn s" href="#ke-offer">See the products</a></div>
+    <h1>Fraud and credit analysts are hard to hire in Kenya. Train the team you have, on your own loans.</h1>
+    <p class="lead">For CBK-licensed digital lenders and other credit providers in Kenya. A practitioner trains your analysts to make credit and fraud decisions, using your own loan data. Each person leaves with rules your firm can use the next day.</p>
+    <div class="row"><a class="btn p" href="#contact">Ask for the free team skills check</a><a class="btn s" href="#ke-offer">See the programmes</a></div>
     <div class="facts">
-      <div><b>83%</b><span>of digital loans under KES 1,000 were not repaid in 2024 (CBK data); 16% above KES 50,000</span></div>
-      <div><b>KES 1,000</b><span>at or below this amount you cannot send negative data to a CRB; 30 days' notice before any listing</span></div>
-      <div><b>281</b><span>licensed digital credit providers; since Dec 2024 BNPL and other non-deposit lenders need a CBK licence too</span></div>
+      <div><b>Hard to fill</b><span>fraud risk is one of the hardest fintech roles to hire in Africa, and skilled risk staff often leave for foreign firms</span></div>
+      <div><b>281</b><span>licensed digital credit providers, from 900+ applications; since Dec 2024 BNPL lenders need a CBK licence too</span></div>
+      <div><b>83%</b><span>of digital loans under KES 1,000 were not repaid in 2024 (CBK data). Small decisions add up</span></div>
     </div>
   </div>
-  <div class="calc" aria-label="Breakeven calculator">
-    <h3>What default rate can one loan carry?</h3>
-    <p class="note">Change the numbers to match one of your loan products.</p>
+  <div class="calc" aria-label="Lesson 1 calculator">
+    <h3>Try lesson 1: what default rate can one loan carry?</h3>
+    <p class="note">Every analyst on the programme learns to answer this for each product. Change the numbers to match one of yours.</p>
     <div class="in">
       <label><span>Loan amount (KES)</span><input id="ka" type="number" inputmode="decimal" min="0" value="1000"></label>
       <label><span>Interest and fees for the full term (% of the loan)</span><input id="kf" type="number" inputmode="decimal" min="0" max="200" value="15"></label>
@@ -302,86 +303,94 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div><small>Result per 100 loans at the CBK rate</small><b id="kpl">–</b></div>
     </div>
     <div class="verdict" id="kver"></div>
-    <p class="fine">Illustration only, not financial or legal advice. CBK size bands: under KES 1,000: 83%; KES 1,000 to 5,000: 69%; above KES 50,000: 16%. For other sizes the tool uses the nearest band, which is a rough guide. Your own default rate wins. Nothing you type leaves your browser.</p>
+    <p class="fine">Illustration only, not financial or legal advice. CBK size bands: under KES 1,000: 83%; KES 1,000 to 5,000: 69%; above KES 50,000: 16%. Your own default rate wins. Nothing you type leaves your browser.</p>
   </div>
 </div></header>
 
 <section class="band alt"><div class="wrap">
-  <h2>Four problems your own data can fix</h2>
-  <p class="sub">The rules say what you may not do. They do not tell you who to lend to.</p>
+  <h2>Why train with a practitioner</h2>
+  <p class="sub">Most risk courses teach theory to one person at a time. Your team needs to decide who to lend to, how much, and who is a fraudster, this week.</p>
   <div class="pains">
-    <article class="pain"><span class="n">First loans</span><h3>The first loan is where most money is lost</h3>
-      <p>Most customers who never repay do so on their first or second loan. Under KES 1,000 a default cannot be listed, so the CRB is no threat.</p>
-      <div class="we"><b>What we do:</b> a start-limit table by score band and income evidence (for example a mobile money statement), with a breakeven line for each band.</div></article>
-    <article class="pain"><span class="n">Step-ups</span><h3>Limits grow faster than trust</h3>
-      <p>Customers repay two small loans, take a large third loan, and stop paying. The step-up rule decides how much you lose.</p>
-      <div class="we"><b>What we do:</b> a written step-up rule: after which repayment, by how much, up to what maximum, tested on your past loans.</div>
-      <div class="ex">Example rule: band B, repaid 2 loans on time: raise the limit by 30%, at most KES 10,000.</div></article>
-    <article class="pain"><span class="n">Fraud</span><h3>Fraud hides inside your default rate</h3>
-      <p>Stolen IDs, SIM swaps and borrowed phones produce loans that were never meant to be repaid. Counted as credit loss, they push you to cut good customers.</p>
-      <div class="we"><b>What we do:</b> split never-paid loans into likely fraud and likely credit loss, and set up to five checks before payout, each with the minimum count needed to trust it.</div></article>
-    <article class="pain"><span class="n">Collections</span><h3>Everyone gets the same call</h3>
-      <p>Collection teams chase all late loans the same way, and listings come late or miss the 30-day notice.</p>
-      <div class="we"><b>What we do:</b> a roll-rate table from day 1 to day 90, a list of who to call, restructure or stop lending to, and a notice-and-listing timeline that keeps the 30-day rule and the KES 1,000 floor.</div></article>
+    <article class="pain"><span class="n">1</span><h3>Taught by someone who does the job</h3>
+      <p>About 10 years of credit underwriting and anti-fraud work in consumer lending and payments, both sides of the same loss. Hiring, training and reviewing risk analysts is part of that work.</p></article>
+    <article class="pain"><span class="n">2</span><h3>Built for markets like Kenya</h3>
+      <p>Experience in markets where most borrowers have thin credit files, borrow small amounts on their phones, and repay through mobile wallets. The examples fit your book, not a large bank's.</p></article>
+    <article class="pain"><span class="n">3</span><h3>Decisions, not theory</h3>
+      <p>The goal of risk work is profit, not the lowest default rate. Every lesson ends in a decision: approve, lower the limit, decline, or flag as fraud, with the reason written down.</p>
+      <div class="ex">Example: "fraud is a labelling problem before it is a detection problem". Your team first agrees what to call fraud, then builds checks.</div></article>
+    <article class="pain"><span class="n">4</span><h3>On your own loans</h3>
+      <p>Exercises use an anonymised extract of your own loans. The final project is your firm's own first-loan limit table and fraud checks, reviewed before they go live.</p>
+      <div class="we">See how John explains risk methods: <a href="https://www.zhizhi-gewu.com/t/risk" target="_blank" rel="noopener">articles on credit and fraud risk</a>.</div></article>
   </div>
 </div></section>
 
 <section class="band" id="ke-offer"><div class="wrap">
-  <h2>Start with a free note. Pick only what you need.</h2>
-  <p class="sub">A fixed fee for each product, agreed in writing before work starts. Nothing is charged per loan. You own every rule. All work is remote.</p>
-  <div class="steps">
-    <article class="step"><h3>1. One-page note</h3>
-      <ul><li>Where your firm likely loses money, from public facts only</li><li>2 or 3 risks, each with a number</li><li>One small first step</li></ul>
+  <h2>Start with a free skills check. Pick one programme.</h2>
+  <p class="sub">All sessions are live and online, for your staff only. A fixed fee for each programme, agreed in writing before it starts. No per-loan fees.</p>
+  <div class="steps two">
+    <article class="step"><h3>1. Team skills check</h3>
+      <ul><li>A 20-question online quiz for each analyst (30 minutes)</li><li>A one-page note: what the team can do now, and the 3 biggest gaps</li><li>No data and no call needed</li></ul>
       <div class="t"><div><small>Time</small>1 week</div><div><small>Fee</small><span class="free">Free</span></div></div></article>
-    <article class="step"><h3>2. First-Loan Ladder</h3>
-      <ul><li>Start-limit table: score band × income evidence</li><li>Step-up rule and maximum limit</li><li>Breakeven default rate for each band</li><li>Test on 6 to 12 months of your past loans</li><li>One-page policy page for your board</li></ul>
-      <div class="t"><div><small>Time</small>3 weeks</div><div><small>Fee</small><span class="price">Fixed, quoted after the note</span></div></div></article>
-    <article class="step"><h3>3. Fraud Split</h3>
-      <ul><li>Never-paid loans split into likely fraud and likely credit loss, by month</li><li>A label guide your staff can use</li><li>Up to 5 checks before payout (for example SIM age, ID-to-phone match, device reuse)</li><li>Expected loss saved per month</li></ul>
-      <div class="t"><div><small>Time</small>2 to 3 weeks</div><div><small>Fee</small><span class="price">Fixed, quoted after the note</span></div></div></article>
-    <article class="step"><h3>4. Collections card</h3>
-      <ul><li>Roll-rate table, day 1 to 90</li><li>Who to call, restructure or stop lending to</li><li>Notice-and-listing timeline (30-day rule, KES 1,000 floor)</li><li>Weekly cure-rate chart</li></ul>
-      <div class="t"><div><small>Time</small>2 weeks</div><div><small>Fee</small><span class="price">Fixed, quoted after the note</span></div></div></article>
-    <article class="step"><h3>5. Team day</h3>
-      <ul><li>One day online for 4 to 10 of your staff, on the rules we built for you</li><li>10 real cases from your own loans</li><li>Pass/fail quiz and a one-page rule handbook</li><li>Decision log template</li></ul>
-      <div class="t"><div><small>Time</small>1 day</div><div><small>Fee</small><span class="price">Fixed, lower with a product</span></div></div></article>
-    <article class="step"><h3>6. Monthly review</h3>
-      <ul><li>First-payment default and vintage chart</li><li>Fraud split update</li><li>Up to 3 rule changes, each with the reason</li><li>45-minute call</li></ul>
-      <div class="t"><div><small>Time</small>Monthly</div><div><small>Fee</small><span class="price">Fixed monthly, quoted after the note</span></div></div></article>
+    <article class="step"><h3>2. Risk team foundations</h3>
+      <ul><li>4 weeks, 8 live sessions of 90 minutes, 4 to 10 staff</li><li>Breakeven and pricing; metrics that do not mislead (approval rate, first-payment default, vintage, roll rate, precision and false positives)</li><li>First-loan limits and step-ups; fraud labels and checks (stolen ID, SIM swap, mule accounts)</li><li>Safe rule tests; collections and CRB notice timeline</li><li>Final project: your own limit table and 5 fraud checks, reviewed</li></ul>
+      <div class="t"><div><small>Time</small>4 weeks</div><div><small>Fee</small><span class="price">Fixed, quoted after the skills check</span></div></div></article>
+    <article class="step"><h3>3. First risk analyst track</h3>
+      <ul><li>For a new or first risk hire, 12 weeks</li><li>Weekly 1-to-1 session on real decisions from your book</li><li>Review of each rule change the analyst proposes</li><li>A written rule book the firm keeps when people move on</li></ul>
+      <div class="t"><div><small>Time</small>12 weeks</div><div><small>Fee</small><span class="price">Fixed, quoted after the skills check</span></div></div></article>
+    <article class="step"><h3>4. Monthly risk clinic</h3>
+      <ul><li>One 90-minute session a month for the team</li><li>Your team brings cases and rule changes; we review them together</li><li>Monthly chart pack: first-payment default, vintage, fraud split</li></ul>
+      <div class="t"><div><small>Time</small>Monthly</div><div><small>Fee</small><span class="price">Fixed monthly, quoted after the skills check</span></div></div></article>
   </div>
-  <p class="disc">This is not legal or compliance advice. We do not file anything with CBK or speak for you to any regulator. You stay responsible for your licence conditions and the Data Protection Act; ask your lawyer or compliance adviser.</p>
 </div></section>
 
 <section class="band alt"><div class="wrap who">
   <div class="card"><b>John</b><span>Founder, BellmanLoop</span></div>
   <div>
-    <h2>Who you deal with</h2>
-    <p>About 10 years of fraud and credit risk work for consumer lending and payments. One person does the work, from the note to the monthly review.</p>
-    <p>BellmanLoop is a new credit risk practice. The first note is free, so you see the work before you decide. Each product has a fixed fee, and you can stop after any one. No long contract.</p>
+    <h2>Who teaches</h2>
+    <p>John runs every session himself. About 10 years in fraud and credit risk for consumer lending and payments, and a long habit of writing up the methods in plain language.</p>
+    <p>BellmanLoop is a new credit risk practice. The skills check is free, so you see the approach before you decide. Each programme has a fixed fee, and you can stop after any one.</p>
   </div>
 </div></section>
 
 <section class="band"><div class="wrap">
+  <h2>What the programmes do, and do not do</h2>
+  <div class="scope">
+    <ul class="yes">
+      <li><b>✓</b><span>Teach credit and fraud decisions on your own loan data</span></li>
+      <li><b>✓</b><span>Leave your firm with written rules and a rule book it owns</span></li>
+      <li><b>✓</b><span>Explain the CBK rules that shape credit decisions (CRB listing floor, notice period)</span></li>
+      <li><b>✓</b><span>Live sessions for your staff only, online</span></li>
+    </ul>
+    <ul class="no">
+      <li><b>✕</b><span>An accredited certificate (you get a completion letter and the project)</span></li>
+      <li><b>✕</b><span>Legal or compliance training, or filings with CBK</span></li>
+      <li><b>✕</b><span>Recruitment or staff placement</span></li>
+      <li><b>✕</b><span>Selling scores, data or software</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
   <h2>Questions</h2>
   <div class="faq">
     <div>
-      <details open><summary>Why is the note free?</summary><p>It shows how we work. You give us no data and no call is needed. Most firms will stop there. That is fine.</p></details>
-      <details><summary>Where does our loan data go?</summary><p>Only for products 2 to 4, and only if you agree: an export with hashed customer IDs and no names, ID numbers or phone numbers, under a written data agreement. We work on it outside Kenya and delete it when the work ends.</p></details>
-      <details><summary>We already use a scoring vendor.</summary><p>Keep it. We do not sell scores, data or software. We write the limits and rules that sit on top of the score you already have.</p></details>
+      <details open><summary>Why is the skills check free?</summary><p>It shows how we work and where your team stands. No data and no call are needed. Many firms will stop there. That is fine.</p></details>
+      <details><summary>Where does our loan data go?</summary><p>Only for exercises, and only if you agree: an extract with hashed customer IDs and no names, ID numbers or phone numbers, under a written data agreement. We work on it outside Kenya and delete it when the programme ends.</p></details>
+      <details><summary>Our team is new and small.</summary><p>That is the main case. The foundations programme works for 4 people. The analyst track works for one.</p></details>
     </div>
     <div>
-      <details><summary>Do we need a new system?</summary><p>No. The rules work in the loan system or spreadsheet you use now.</p></details>
-      <details><summary>We are new. Is our data enough?</summary><p>If you have few loans yet, we start from the CBK default rates by loan size and small first limits, and we say which parts are not yet proven.</p></details>
-      <details><summary>How do we pay?</summary><p>In US dollars: half before the work starts, half at delivery. The note is free.</p></details>
+      <details><summary>Can staff from different firms join one class?</summary><p>No. Each class is for one firm, so your data and rules stay private.</p></details>
+      <details><summary>What if our analyst leaves?</summary><p>The rule book and the decision log stay with the firm, so the next person can pick them up.</p></details>
+      <details><summary>How do we pay?</summary><p>In US dollars: half before the programme starts, half at the end. The skills check is free.</p></details>
     </div>
   </div>
-  <p class="src">Sources: Central Bank of Kenya digital credit data for 2024 as reported by <a href="https://www.businessdailyafrica.com/bd/economy/borrowers-fail-to-repay-83pc-of-digital-loans-below-sh1000-5189888">Business Daily</a>; Central Bank of Kenya (Digital Credit Providers) Regulations, 2022; <a href="https://www.centralbank.go.ke/uploads/press_releases/366319113_Press%20Release%20-%20Licensing%20of%2029%20Additional%20Digital%20Credit%20Providers.pdf">CBK press release on licensed digital credit providers</a>; Business Laws (Amendment) Act, 2024.</p>
+  <p class="src">Sources: <a href="https://allafrica.com/stories/202509010416.html">AllAfrica (Sep 2025)</a> on hard-to-fill fintech roles; <a href="https://www.thisdaylive.com/2026/05/05/why-digital-and-financial-skills-not-just-capital-will-shape-africas-next-decade/">ThisDay (May 2026)</a> on risk staff working for foreign firms; Central Bank of Kenya digital credit data for 2024 as reported by <a href="https://www.businessdailyafrica.com/bd/economy/borrowers-fail-to-repay-83pc-of-digital-loans-below-sh1000-5189888">Business Daily</a>; <a href="https://www.centralbank.go.ke/uploads/press_releases/366319113_Press%20Release%20-%20Licensing%20of%2029%20Additional%20Digital%20Credit%20Providers.pdf">CBK press release</a>; Business Laws (Amendment) Act, 2024.</p>
 </div></section>
 </div>
 
 <section class="band" id="contact"><div class="wrap">
   <div class="cta">
-    <div><h2><span class="e">Ask for the free one-page note</span><span class="z">索取免費一頁分析摘要</span></h2><p><span class="e">Reply "note" to our email, or email us your firm's name. You get one page within a week. No call, no fee, and we ask for no data.</span><span class="z">回覆我們的電郵「要」，或電郵告知貴公司名稱。一星期內收到一頁摘要。不用開會，不收費，不需提供任何資料。</span></p></div>
+    <div><h2><span class="e">Ask for the free one-page note</span><span class="z">索取免費一頁分析摘要</span></h2><p><span class="e">Reply "note" to our email, or email us your firm's name. You get one page within a week. No call, no fee, and we ask for no data. Lenders in Kenya: ask for the free team skills check.</span><span class="z">回覆我們的電郵「要」，或電郵告知貴公司名稱。一星期內收到一頁摘要。不用開會，不收費，不需提供任何資料。</span></p></div>
     <div><a class="btn p" id="mail" href="mailto:john@bellmanloop.com?subject=One-page%20note"><span class="e">Email us</span><span class="z">電郵聯絡</span></a><button class="btn s copy" id="copy" type="button" data-a="john@bellmanloop.com"><span class="e">Copy email address</span><span class="z">複製電郵地址</span></button><span class="addr">john@bellmanloop.com</span><a class="addr wa" href="https://wa.me/6589608810" target="_blank" rel="noopener">WhatsApp +65 8960 8810</a></div>
   </div>
 </div></section>
@@ -400,7 +409,7 @@ const $=id=>document.getElementById(id);
 const root=document.documentElement;
 const views=[...document.querySelectorAll('[data-view]')];
 const shared=['contact','privacy'];
-const titles={home:{en:'BellmanLoop: credit and fraud decision rules for lenders',zh:'BellmanLoop：放債機構信貸及防欺詐決策準則'},'hk-cds':{en:'BellmanLoop: approval rules for Hong Kong money lenders',zh:'BellmanLoop：香港放債人批核準則'},'ke-lenders':{en:'BellmanLoop: first-loan limits and fraud rules for Kenyan digital lenders',zh:'BellmanLoop: first-loan limits and fraud rules for Kenyan digital lenders'}};
+const titles={home:{en:'BellmanLoop: credit and fraud decision rules for lenders',zh:'BellmanLoop：放債機構信貸及防欺詐決策準則'},'hk-cds':{en:'BellmanLoop: approval rules for Hong Kong money lenders',zh:'BellmanLoop：香港放債人批核準則'},'ke-lenders':{en:'BellmanLoop: risk team training for Kenyan digital lenders',zh:'BellmanLoop: risk team training for Kenyan digital lenders'}};
 let lang='en';
 const route=()=>{const h=location.hash.slice(1);let v=views.find(x=>x.dataset.view===h);if(!v&&h&&!shared.includes(h))v=views.find(x=>x.querySelector('#'+CSS.escape(h)));if(!v)v=document.querySelector('[data-view].on')||views[0];views.forEach(x=>x.classList.toggle('on',x===v));document.querySelectorAll('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===v.dataset.view));document.title=titles[v.dataset.view][lang];const t=h&&v.dataset.view!==h&&document.getElementById(h);if(t)t.scrollIntoView();};
 window.addEventListener('hashchange',()=>{route();if(views.some(v=>v.dataset.view===location.hash.slice(1)))window.scrollTo(0,0);});
@@ -441,7 +450,7 @@ const kcalc=()=>{
   const mk=kband(A);$('kmk').textContent=mk==null?'No band':(mk*100).toFixed(0)+'%';
   const ver=$('kver'),bar=$('kbar');
   bar.style.width=Math.min(100,be*100)+'%';
-  if(mk==null){$('kcap').style.display='none';$('kpl').textContent='–';bar.classList.remove('over');ver.className='verdict na';ver.textContent='CBK did not publish a default rate for loans from KES 5,001 to 50,000 in this source. Use your own rate.';return;}
+  if(mk==null){$('kcap').style.display='none';$('kpl').textContent='–';bar.classList.remove('over');ver.className='verdict na';ver.textContent='No CBK rate for loans from KES 5,001 to 50,000 in our source. Use your own rate.';return;}
   $('kcap').style.display='';$('kcap').style.left=(mk*100)+'%';
   const pl=100*((1-mk)*f*A-mk*l*A-c);$('kpl').textContent=(pl<0?'−':'+')+ks(Math.abs(pl));
   const over=mk>be;bar.classList.toggle('over',over);ver.className='verdict '+(over?'bad':'ok');
