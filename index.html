@@ -56,6 +56,14 @@ h3{font-size:18.5px;line-height:1.35;margin:0 0 6px;font-weight:750}
 .out div{background:#11161D;border:1px solid #262C36;border-radius:8px;padding:10px 12px}
 .out small{display:block;font-size:12px;color:#9AA3B2;line-height:1.35}
 .out b{font-size:20px;color:#fff}
+.qz{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:q}
+.qz li{counter-increment:q;background:#11161D;border:1px solid #262C36;border-radius:8px;padding:12px 14px}
+.qz p{margin:0 0 8px;font-size:14.5px;color:#E8EBF0;font-weight:600}
+.qz p:before{content:counter(q) ". ";color:#6FB7E6}
+.qz label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:#C5CBD5;padding:4px 0;cursor:pointer;line-height:1.45}
+.qz input{margin-top:3px;accent-color:#6FB7E6}
+.qz .why{display:none;margin-top:8px;font-size:13px;line-height:1.5;padding:8px 10px;border-radius:6px}
+.qz li.ok .why{display:block;background:#0E2A1B;color:#8FE3B0}.qz li.bad .why{display:block;background:#2E1414;color:#FFAAA3}
 .verdict{margin-top:14px;padding:12px 14px;border-radius:8px;font-weight:600;font-size:15px}
 .verdict.ok{background:#0E2A1B;color:#8FE3B0}.verdict.bad{background:#2E1414;color:#FFAAA3}.verdict.na{background:#14222E;color:#B7DAF2}
 .calc .fine{font-size:12.5px;color:#9AA3B2;margin:12px 0 0;line-height:1.5}
@@ -276,7 +284,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <!-- ============ KENYA PRODUCT ============ -->
 <div data-view="ke-lenders">
-<header class="band"><div class="wrap hero">
+<header class="band"><div class="wrap hero" style="align-items:start">
   <div>
     <h1>Fraud and credit analysts are hard to hire in Kenya. Train the team you have, on your own loans.</h1>
     <p class="lead">For CBK-licensed digital lenders and other credit providers in Kenya. A practitioner trains your analysts to make credit and fraud decisions, using your own loan data. Each person leaves with rules your firm can use the next day.</p>
@@ -287,23 +295,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div><b>83%</b><span>of digital loans under KES 1,000 were not repaid in 2024 (CBK data). Small decisions add up</span></div>
     </div>
   </div>
-  <div class="calc" aria-label="Lesson 1 calculator">
-    <h3>Try lesson 1: what default rate can one loan carry?</h3>
-    <p class="note">Every analyst on the programme learns to answer this for each product. Change the numbers to match one of yours.</p>
-    <div class="in">
-      <label><span>Loan amount (KES)</span><input id="ka" type="number" inputmode="decimal" min="0" value="1000"></label>
-      <label><span>Interest and fees for the full term (% of the loan)</span><input id="kf" type="number" inputmode="decimal" min="0" max="200" value="15"></label>
-      <label><span>Cost per loan: funds, M-Pesa, SMS, staff (KES)</span><input id="kc" type="number" inputmode="decimal" min="0" value="60"></label>
-      <label><span>Share of the loan lost when it defaults (%)</span><input id="kl" type="number" inputmode="decimal" min="0" max="100" value="90"></label>
-    </div>
-    <div class="meter"><i id="kbar"></i><u id="kcap"></u></div>
-    <div class="out">
-      <div><small>Breakeven default rate</small><b id="kbe">–</b></div>
-      <div><small>CBK default rate for this loan size (2024)</small><b id="kmk">–</b></div>
-      <div><small>Result per 100 loans at the CBK rate</small><b id="kpl">–</b></div>
-    </div>
-    <div class="verdict" id="kver"></div>
-    <p class="fine">Illustration only, not financial or legal advice. CBK size bands: under KES 1,000: 83%; KES 1,000 to 5,000: 69%; above KES 50,000: 16%. Your own default rate wins. Nothing you type leaves your browser.</p>
+  <div class="calc quiz" aria-label="Sample skills check">
+    <h3>Sample skills check: 5 of the 20 questions</h3>
+    <p class="note">Your analysts take the full check online. Try these five. Nothing you click leaves your browser.</p>
+    <ol class="qz" id="qz"></ol>
+    <div class="verdict na" id="qres">Answer all 5 to see your score.</div>
   </div>
 </div></header>
 
@@ -441,22 +437,19 @@ const calc=()=>{
   ver.textContent=over?(zh?`超出上限：每月總還款${hk(oth+p)}，上限${hk(cap*inc)}。按規定不可批出這筆貸款。`:`Over the cap: total repayment ${hk(oth+p)} a month against a limit of ${hk(cap*inc)}. This loan must not be granted.`):(zh?`未超出上限：每月總還款${hk(oth+p)}，上限${hk(cap*inc)}。單憑這點不足以批核，仍須評估負擔能力。`:`Within the cap: total repayment ${hk(oth+p)} a month against a limit of ${hk(cap*inc)}. This alone is not enough to approve. You must still assess affordability.`);
 };
 ['inc','oth','amt','term','apr'].forEach(id=>$(id).addEventListener('input',calc));
-const kband=a=>a<1000?.831:a<=5000?.69:a>50000?.16:null;
-const kcalc=()=>{
-  const A=num('ka',0,1e9),f=num('kf',0,200)/100,c=num('kc',0,1e9),l=num('kl',0,100)/100;
-  const ks=n=>'KES '+Math.round(n).toLocaleString('en-KE');
-  const be=(f*A+l*A)>0?Math.max(0,(f*A-c)/(f*A+l*A)):0;
-  $('kbe').textContent=(be*100).toFixed(1)+'%';
-  const mk=kband(A);$('kmk').textContent=mk==null?'No band':(mk*100).toFixed(0)+'%';
-  const ver=$('kver'),bar=$('kbar');
-  bar.style.width=Math.min(100,be*100)+'%';
-  if(mk==null){$('kcap').style.display='none';$('kpl').textContent='–';bar.classList.remove('over');ver.className='verdict na';ver.textContent='No CBK rate for loans from KES 5,001 to 50,000 in our source. Use your own rate.';return;}
-  $('kcap').style.display='';$('kcap').style.left=(mk*100)+'%';
-  const pl=100*((1-mk)*f*A-mk*l*A-c);$('kpl').textContent=(pl<0?'−':'+')+ks(Math.abs(pl));
-  const over=mk>be;bar.classList.toggle('over',over);ver.className='verdict '+(over?'bad':'ok');
-  ver.textContent=over?`At the market default rate this loan loses money: it can carry ${(be*100).toFixed(1)}% default, the market shows ${(mk*100).toFixed(0)}%. Your first-loan rule must pick customers well below the market rate, or change the amount or price.`:`At the market default rate this loan covers its losses. Check your own rate by month and by customer band before you raise limits.`;
-};
-['ka','kf','kc','kl'].forEach(id=>$(id).addEventListener('input',kcalc));kcalc();
+const QZ=[
+ {q:'A KES 1,000 loan earns 15% in interest and fees, costs KES 60 to make, and you lose 90% of it when it defaults. What default rate can it carry before it loses money?',a:['About 9%','About 15%','About 25%'],c:0,w:'Breakeven = (150 − 60) ÷ (150 + 900) = 8.6%. CBK data shows 69% to 83% of loans this small go unpaid, so the first-loan rule must pick customers far below the market rate.'},
+ {q:'A new rule cuts your approval rate from 60% to 50% and first-payment default from 20% to 15%. What do you check before you keep it?',a:['Nothing: default went down, so keep it','Profit per 100 applicants, including the good customers the rule now declines','The model score (AUC) of the new rule'],c:1,w:'The goal is profit, not the lowest default rate. A rule that declines many good payers can cut default and still lose money.'},
+ {q:'A borrower never paid a single instalment. Is it fraud?',a:['Yes, always','No, it is a credit default','Not known yet: first agree what you call fraud, then label it'],c:2,w:'Fraud is a labelling problem before it is a detection problem. Agree the label rules first (for example: ID reported stolen, phone changed hands, never reachable), or your fraud and credit numbers will both be wrong.'},
+ {q:'A fraud check flags 200 loans, and 180 of them are fraud. Sales says "10% false positives is too high". What is wrong?',a:['Nothing, the check flags 10% good customers','90% is precision (fraud among flagged loans). The false positive rate is good customers flagged out of all good customers, which is much lower','Precision and false positive rate are the same thing'],c:1,w:'Precision and false positive rate are not mirror images. If you have 20,000 good customers, 20 flagged by mistake is a false positive rate of 0.1%.'},
+ {q:'A customer owes KES 800 and is 60 days late. Can you send negative data to a CRB?',a:['Yes, after 30 days\' notice','No: at KES 1,000 or less you cannot send negative data','Yes, at any time'],c:1,w:'Under the CBK Digital Credit Providers Regulations you cannot send negative data for KES 1,000 or less, and you must give 30 days\' notice before any listing. So the first limit, not the CRB, must carry the risk.'}
+];
+const qz=$('qz'),ans={};
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+QZ.forEach((x,i)=>{const li=document.createElement('li');li.innerHTML='<p>'+esc(x.q)+'</p>'+x.a.map((o,k)=>'<label><input type="radio" name="q'+i+'" value="'+k+'"><span>'+esc(o)+'</span></label>').join('')+'<div class="why">'+esc(x.w)+'</div>';qz.appendChild(li);
+ li.addEventListener('change',e=>{const k=+e.target.value;ans[i]=k===x.c;li.className=ans[i]?'ok':'bad';const n=Object.keys(ans).length,sc=Object.values(ans).filter(Boolean).length,r=$('qres');
+ if(n<QZ.length){r.className='verdict na';r.textContent=sc+' right so far, '+(QZ.length-n)+' to go.';return;}
+ r.className='verdict '+(sc>=4?'ok':'bad');r.textContent=sc===5?'5 of 5. Your team may only need the monthly risk clinic. The full check tests the other 15 skills.':sc>=3?sc+' of 5. Most teams score here. Risk team foundations closes these gaps in 4 weeks.':sc+' of 5. Start with the free full check and Risk team foundations.';});});
 
 $('copy').addEventListener('click',async()=>{const b=$('copy'),a=b.dataset.a;let ok=false;try{await navigator.clipboard.writeText(a);ok=true}catch(e){const t=document.createElement('textarea');t.value=a;document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(e2){}t.remove();}b.innerHTML=ok?(lang==='zh'?'已複製':'Copied'):a;setTimeout(()=>{b.innerHTML='<span class="e">Copy email address</span><span class="z">複製電郵地址</span>'},2500);});
 setLang(lang);
