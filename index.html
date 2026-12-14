@@ -94,7 +94,8 @@ details p{margin:10px 0 0;color:var(--ink2)}
 .cta .copy{margin-left:8px;background:transparent;color:#fff;border-color:#4A5262}
 @media(max-width:600px){.cta .copy{margin:8px 0 0}}
 .src{font-size:13px;color:var(--mut);margin-top:18px}
-.prod{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--bg);display:flex;flex-direction:column;gap:10px;max-width:560px}
+.prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.prod{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
 .prod .tag{font-size:13px;font-weight:700;color:var(--acc)}
 .prod p{margin:0;color:var(--ink2)}
 .prod .btn{align-self:flex-start}
@@ -116,6 +117,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <a class="logo" href="#home"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 8a4 4 0 1 0 4-4" stroke="#6FB7E6" stroke-width="2.2" stroke-linecap="round"/><circle cx="8" cy="4" r="1.8" fill="#fff"/></svg></i>BellmanLoop</a>
   <a class="l" href="#home" data-nav="home"><span class="e">Company</span><span class="z">公司</span></a>
   <a class="l" href="#hk-cds" data-nav="hk-cds"><span class="e">Hong Kong money lenders</span><span class="z">香港放債人</span></a>
+  <a class="l" href="#ke-lenders" data-nav="ke-lenders"><span class="e">Kenya digital lenders</span><span class="z">肯尼亞數碼貸款機構</span></a>
   <button class="lang" id="lang" type="button" aria-label="Switch language">中文</button>
   <a class="btn p" href="#contact"><span class="e">Contact</span><span class="z">聯絡我們</span></a>
 </nav>
@@ -137,13 +139,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </div></header>
 <section class="band alt"><div class="wrap">
   <h2><span class="e">Products</span><span class="z">產品</span></h2>
-  <p class="sub"><span class="e">One product for each market, built around a dated rule change.</span><span class="z">每個市場一項產品，針對有明確生效日期的規例改變。</span></p>
+  <p class="sub"><span class="e">One product line for each market, built around a dated rule change or a known loss.</span><span class="z">每個市場一條產品線，針對有明確生效日期的規例改變或已知的損失。</span></p>
+  <div class="prods">
   <article class="prod">
     <span class="tag"><span class="e">Hong Kong · licensed money lenders</span><span class="z">香港・持牌放債人</span></span>
     <h3><span class="e">Approval rules for the DSR cap and CDS</span><span class="z">還款佔入息比率上限及信資通批核準則</span></h3>
     <p><span class="e">For the debt servicing ratio cap (in force since 1 Aug 2026) and Credit Data Smart reports (planned from 1 Jun 2027).</span><span class="z">配合還款佔入息比率上限（2026年8月1日起生效）及信資通報告（計劃2027年6月1日起）。</span></p>
     <a class="btn p" href="#hk-cds"><span class="e">Open</span><span class="z">查看</span></a>
   </article>
+  <article class="prod">
+    <span class="tag"><span class="e">Kenya · digital credit providers</span><span class="z">肯尼亞・數碼貸款機構</span></span>
+    <h3><span class="e">First-loan limits, step-up rules and fraud checks</span><span class="z">首筆貸款上限、加額規則及防欺詐查核</span></h3>
+    <p><span class="e">For CBK-licensed digital lenders, where most small first loans are not repaid and loans of KES 1,000 or less cannot be listed with a CRB.</span><span class="z">為肯尼亞中央銀行持牌數碼貸款機構而設：小額首筆貸款大多未能收回，KES 1,000或以下的欠款亦不可上報信貸資料機構。</span></p>
+    <a class="btn p" href="#ke-lenders"><span class="e">Open</span><span class="z">查看</span></a>
+  </article>
+  </div>
 </div></section>
 </div>
 
@@ -263,6 +273,112 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </div></section>
 </div>
 
+<!-- ============ KENYA PRODUCT ============ -->
+<div data-view="ke-lenders">
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Small loans do not come back, and you cannot list them. Who gets a first loan, and how fast does the limit grow?</h1>
+    <p class="lead">For CBK-licensed digital credit providers and other non-deposit-taking lenders in Kenya. We set your first-loan limits, step-up rules and fraud checks from your own past loans, and we train your team to run them.</p>
+    <div class="row"><a class="btn p" href="#contact">Ask for the free one-page note</a><a class="btn s" href="#ke-offer">See the products</a></div>
+    <div class="facts">
+      <div><b>83%</b><span>of digital loans under KES 1,000 were not repaid in 2024 (CBK data); 16% above KES 50,000</span></div>
+      <div><b>KES 1,000</b><span>at or below this amount you cannot send negative data to a CRB; 30 days' notice before any listing</span></div>
+      <div><b>281</b><span>licensed digital credit providers; since Dec 2024 BNPL and other non-deposit lenders need a CBK licence too</span></div>
+    </div>
+  </div>
+  <div class="calc" aria-label="Breakeven calculator">
+    <h3>What default rate can one loan carry?</h3>
+    <p class="note">Change the numbers to match one of your loan products.</p>
+    <div class="in">
+      <label><span>Loan amount (KES)</span><input id="ka" type="number" inputmode="decimal" min="0" value="1000"></label>
+      <label><span>Interest and fees for the full term (% of the loan)</span><input id="kf" type="number" inputmode="decimal" min="0" max="200" value="15"></label>
+      <label><span>Cost per loan: funds, M-Pesa, SMS, staff (KES)</span><input id="kc" type="number" inputmode="decimal" min="0" value="60"></label>
+      <label><span>Share of the loan lost when it defaults (%)</span><input id="kl" type="number" inputmode="decimal" min="0" max="100" value="90"></label>
+    </div>
+    <div class="meter"><i id="kbar"></i><u id="kcap"></u></div>
+    <div class="out">
+      <div><small>Breakeven default rate</small><b id="kbe">–</b></div>
+      <div><small>CBK default rate for this loan size (2024)</small><b id="kmk">–</b></div>
+      <div><small>Result per 100 loans at the CBK rate</small><b id="kpl">–</b></div>
+    </div>
+    <div class="verdict" id="kver"></div>
+    <p class="fine">Illustration only, not financial or legal advice. CBK size bands: under KES 1,000: 83%; KES 1,000 to 5,000: 69%; above KES 50,000: 16%. For other sizes the tool uses the nearest band, which is a rough guide. Your own default rate wins. Nothing you type leaves your browser.</p>
+  </div>
+</div></header>
+
+<section class="band alt"><div class="wrap">
+  <h2>Four problems your own data can fix</h2>
+  <p class="sub">The rules say what you may not do. They do not tell you who to lend to.</p>
+  <div class="pains">
+    <article class="pain"><span class="n">First loans</span><h3>The first loan is where most money is lost</h3>
+      <p>Most customers who never repay do so on their first or second loan. Under KES 1,000 a default cannot be listed, so the CRB is no threat.</p>
+      <div class="we"><b>What we do:</b> a start-limit table by score band and income evidence (for example a mobile money statement), with a breakeven line for each band.</div></article>
+    <article class="pain"><span class="n">Step-ups</span><h3>Limits grow faster than trust</h3>
+      <p>Customers repay two small loans, take a large third loan, and stop paying. The step-up rule decides how much you lose.</p>
+      <div class="we"><b>What we do:</b> a written step-up rule: after which repayment, by how much, up to what maximum, tested on your past loans.</div>
+      <div class="ex">Example rule: band B, repaid 2 loans on time: raise the limit by 30%, at most KES 10,000.</div></article>
+    <article class="pain"><span class="n">Fraud</span><h3>Fraud hides inside your default rate</h3>
+      <p>Stolen IDs, SIM swaps and borrowed phones produce loans that were never meant to be repaid. Counted as credit loss, they push you to cut good customers.</p>
+      <div class="we"><b>What we do:</b> split never-paid loans into likely fraud and likely credit loss, and set up to five checks before payout, each with the minimum count needed to trust it.</div></article>
+    <article class="pain"><span class="n">Collections</span><h3>Everyone gets the same call</h3>
+      <p>Collection teams chase all late loans the same way, and listings come late or miss the 30-day notice.</p>
+      <div class="we"><b>What we do:</b> a roll-rate table from day 1 to day 90, a list of who to call, restructure or stop lending to, and a notice-and-listing timeline that keeps the 30-day rule and the KES 1,000 floor.</div></article>
+  </div>
+</div></section>
+
+<section class="band" id="ke-offer"><div class="wrap">
+  <h2>Start with a free note. Pick only what you need.</h2>
+  <p class="sub">A fixed fee for each product, agreed in writing before work starts. Nothing is charged per loan. You own every rule. All work is remote.</p>
+  <div class="steps">
+    <article class="step"><h3>1. One-page note</h3>
+      <ul><li>Where your firm likely loses money, from public facts only</li><li>2 or 3 risks, each with a number</li><li>One small first step</li></ul>
+      <div class="t"><div><small>Time</small>1 week</div><div><small>Fee</small><span class="free">Free</span></div></div></article>
+    <article class="step"><h3>2. First-Loan Ladder</h3>
+      <ul><li>Start-limit table: score band × income evidence</li><li>Step-up rule and maximum limit</li><li>Breakeven default rate for each band</li><li>Test on 6 to 12 months of your past loans</li><li>One-page policy page for your board</li></ul>
+      <div class="t"><div><small>Time</small>3 weeks</div><div><small>Fee</small><span class="price">Fixed, quoted after the note</span></div></div></article>
+    <article class="step"><h3>3. Fraud Split</h3>
+      <ul><li>Never-paid loans split into likely fraud and likely credit loss, by month</li><li>A label guide your staff can use</li><li>Up to 5 checks before payout (for example SIM age, ID-to-phone match, device reuse)</li><li>Expected loss saved per month</li></ul>
+      <div class="t"><div><small>Time</small>2 to 3 weeks</div><div><small>Fee</small><span class="price">Fixed, quoted after the note</span></div></div></article>
+    <article class="step"><h3>4. Collections card</h3>
+      <ul><li>Roll-rate table, day 1 to 90</li><li>Who to call, restructure or stop lending to</li><li>Notice-and-listing timeline (30-day rule, KES 1,000 floor)</li><li>Weekly cure-rate chart</li></ul>
+      <div class="t"><div><small>Time</small>2 weeks</div><div><small>Fee</small><span class="price">Fixed, quoted after the note</span></div></div></article>
+    <article class="step"><h3>5. Team day</h3>
+      <ul><li>One day online for 4 to 10 of your staff, on the rules we built for you</li><li>10 real cases from your own loans</li><li>Pass/fail quiz and a one-page rule handbook</li><li>Decision log template</li></ul>
+      <div class="t"><div><small>Time</small>1 day</div><div><small>Fee</small><span class="price">Fixed, lower with a product</span></div></div></article>
+    <article class="step"><h3>6. Monthly review</h3>
+      <ul><li>First-payment default and vintage chart</li><li>Fraud split update</li><li>Up to 3 rule changes, each with the reason</li><li>45-minute call</li></ul>
+      <div class="t"><div><small>Time</small>Monthly</div><div><small>Fee</small><span class="price">Fixed monthly, quoted after the note</span></div></div></article>
+  </div>
+  <p class="disc">This is not legal or compliance advice. We do not file anything with CBK or speak for you to any regulator. You stay responsible for your licence conditions and the Data Protection Act; ask your lawyer or compliance adviser.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap who">
+  <div class="card"><b>John</b><span>Founder, BellmanLoop</span></div>
+  <div>
+    <h2>Who you deal with</h2>
+    <p>About 10 years of fraud and credit risk work for consumer lending and payments. One person does the work, from the note to the monthly review.</p>
+    <p>BellmanLoop is a new credit risk practice. The first note is free, so you see the work before you decide. Each product has a fixed fee, and you can stop after any one. No long contract.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Questions</h2>
+  <div class="faq">
+    <div>
+      <details open><summary>Why is the note free?</summary><p>It shows how we work. You give us no data and no call is needed. Most firms will stop there. That is fine.</p></details>
+      <details><summary>Where does our loan data go?</summary><p>Only for products 2 to 4, and only if you agree: an export with hashed customer IDs and no names, ID numbers or phone numbers, under a written data agreement. We work on it outside Kenya and delete it when the work ends.</p></details>
+      <details><summary>We already use a scoring vendor.</summary><p>Keep it. We do not sell scores, data or software. We write the limits and rules that sit on top of the score you already have.</p></details>
+    </div>
+    <div>
+      <details><summary>Do we need a new system?</summary><p>No. The rules work in the loan system or spreadsheet you use now.</p></details>
+      <details><summary>We are new. Is our data enough?</summary><p>If you have few loans yet, we start from the CBK default rates by loan size and small first limits, and we say which parts are not yet proven.</p></details>
+      <details><summary>How do we pay?</summary><p>In US dollars: half before the work starts, half at delivery. The note is free.</p></details>
+    </div>
+  </div>
+  <p class="src">Sources: Central Bank of Kenya digital credit data for 2024 as reported by <a href="https://www.businessdailyafrica.com/bd/economy/borrowers-fail-to-repay-83pc-of-digital-loans-below-sh1000-5189888">Business Daily</a>; Central Bank of Kenya (Digital Credit Providers) Regulations, 2022; <a href="https://www.centralbank.go.ke/uploads/press_releases/366319113_Press%20Release%20-%20Licensing%20of%2029%20Additional%20Digital%20Credit%20Providers.pdf">CBK press release on licensed digital credit providers</a>; Business Laws (Amendment) Act, 2024.</p>
+</div></section>
+</div>
+
 <section class="band" id="contact"><div class="wrap">
   <div class="cta">
     <div><h2><span class="e">Ask for the free one-page note</span><span class="z">索取免費一頁分析摘要</span></h2><p><span class="e">Reply "note" to our email, or email us your firm's name. You get one page within a week. No call, no fee, and we ask for no data.</span><span class="z">回覆我們的電郵「要」，或電郵告知貴公司名稱。一星期內收到一頁摘要。不用開會，不收費，不需提供任何資料。</span></p></div>
@@ -272,7 +388,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section class="band alt" id="privacy"><div class="wrap priv">
   <h2><span class="e">Privacy notice</span><span class="z">私隱聲明</span></h2>
-  <p class="e">BellmanLoop is run by John from Singapore, and your data is kept outside Hong Kong. This site sets no cookies. It uses Cloudflare Web Analytics to count visits (page, referring site, country, browser type) without cookies and without keeping your IP address. Links in our emails can carry a firm code, so we know which firm opened the page; the code names no person. If you email us, we use your name, email and message only to answer you and to send the note. Our email provider stores them for us; we give them to no one else. If we wrote to you first: we found your firm on the Companies Registry's public list of licensed money lenders and your address on your firm's public website. Reply "unsubscribe" and we stop within 10 working days. We delete contact details 6 months after our last email if you do not reply. To see or correct your data, or to ask us to delete it, write to John at john@bellmanloop.com.</p>
+  <p class="e">BellmanLoop is run by John from Singapore, and your data is kept outside Hong Kong. This site sets no cookies. It uses Cloudflare Web Analytics to count visits (page, referring site, country, browser type) without cookies and without keeping your IP address. Links in our emails can carry a firm code, so we know which firm opened the page; the code names no person. If you email us, we use your name, email and message only to answer you and to send the note. Our email provider stores them for us; we give them to no one else. If we wrote to you first: we found your firm on the Companies Registry's public list of licensed money lenders (Hong Kong) or the Central Bank of Kenya's public list of licensed lenders (Kenya), and your address on your firm's public website. Reply "unsubscribe" and we stop within 10 working days. We delete contact details 6 months after our last email if you do not reply. To see or correct your data, or to ask us to delete it, write to John at john@bellmanloop.com.</p>
   <p class="z">BellmanLoop 由 John 在新加坡營運，資料存放於香港以外。本網站不設 cookies。我們使用 Cloudflare Web Analytics 統計瀏覽次數（頁面、來源網站、國家、瀏覽器類型），不使用 cookies，亦不保存您的 IP 地址。我們電郵中的連結可能附有公司代碼，讓我們知道哪間公司瀏覽了網頁；代碼不會識別任何個人。如您電郵聯絡我們，我們只會用您的姓名、電郵及訊息回覆您及寄上摘要；資料由我們的電郵服務供應商代為儲存，不會交予其他人。如我們先聯絡您：貴公司名稱來自公司註冊處公開的持牌放債人名單，電郵地址來自貴公司網站。回覆「取消」，我們會在10個工作天內停止聯絡。如無回覆，最後一封電郵後6個月刪除聯絡資料。查閱、更正或要求刪除資料，請電郵 john@bellmanloop.com 聯絡 John。</p>
 </div></section>
 
@@ -284,7 +400,7 @@ const $=id=>document.getElementById(id);
 const root=document.documentElement;
 const views=[...document.querySelectorAll('[data-view]')];
 const shared=['contact','privacy'];
-const titles={home:{en:'BellmanLoop: credit and fraud decision rules for lenders',zh:'BellmanLoop：放債機構信貸及防欺詐決策準則'},'hk-cds':{en:'BellmanLoop: approval rules for Hong Kong money lenders',zh:'BellmanLoop：香港放債人批核準則'}};
+const titles={home:{en:'BellmanLoop: credit and fraud decision rules for lenders',zh:'BellmanLoop：放債機構信貸及防欺詐決策準則'},'hk-cds':{en:'BellmanLoop: approval rules for Hong Kong money lenders',zh:'BellmanLoop：香港放債人批核準則'},'ke-lenders':{en:'BellmanLoop: first-loan limits and fraud rules for Kenyan digital lenders',zh:'BellmanLoop: first-loan limits and fraud rules for Kenyan digital lenders'}};
 let lang='en';
 const route=()=>{const h=location.hash.slice(1);let v=views.find(x=>x.dataset.view===h);if(!v&&h&&!shared.includes(h))v=views.find(x=>x.querySelector('#'+CSS.escape(h)));if(!v)v=document.querySelector('[data-view].on')||views[0];views.forEach(x=>x.classList.toggle('on',x===v));document.querySelectorAll('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===v.dataset.view));document.title=titles[v.dataset.view][lang];const t=h&&v.dataset.view!==h&&document.getElementById(h);if(t)t.scrollIntoView();};
 window.addEventListener('hashchange',()=>{route();if(views.some(v=>v.dataset.view===location.hash.slice(1)))window.scrollTo(0,0);});
@@ -316,6 +432,23 @@ const calc=()=>{
   ver.textContent=over?(zh?`超出上限：每月總還款${hk(oth+p)}，上限${hk(cap*inc)}。按規定不可批出這筆貸款。`:`Over the cap: total repayment ${hk(oth+p)} a month against a limit of ${hk(cap*inc)}. This loan must not be granted.`):(zh?`未超出上限：每月總還款${hk(oth+p)}，上限${hk(cap*inc)}。單憑這點不足以批核，仍須評估負擔能力。`:`Within the cap: total repayment ${hk(oth+p)} a month against a limit of ${hk(cap*inc)}. This alone is not enough to approve. You must still assess affordability.`);
 };
 ['inc','oth','amt','term','apr'].forEach(id=>$(id).addEventListener('input',calc));
+const kband=a=>a<1000?.831:a<=5000?.69:a>50000?.16:null;
+const kcalc=()=>{
+  const A=num('ka',0,1e9),f=num('kf',0,200)/100,c=num('kc',0,1e9),l=num('kl',0,100)/100;
+  const ks=n=>'KES '+Math.round(n).toLocaleString('en-KE');
+  const be=(f*A+l*A)>0?Math.max(0,(f*A-c)/(f*A+l*A)):0;
+  $('kbe').textContent=(be*100).toFixed(1)+'%';
+  const mk=kband(A);$('kmk').textContent=mk==null?'No band':(mk*100).toFixed(0)+'%';
+  const ver=$('kver'),bar=$('kbar');
+  bar.style.width=Math.min(100,be*100)+'%';
+  if(mk==null){$('kcap').style.display='none';$('kpl').textContent='–';bar.classList.remove('over');ver.className='verdict na';ver.textContent='CBK did not publish a default rate for loans from KES 5,001 to 50,000 in this source. Use your own rate.';return;}
+  $('kcap').style.display='';$('kcap').style.left=(mk*100)+'%';
+  const pl=100*((1-mk)*f*A-mk*l*A-c);$('kpl').textContent=(pl<0?'−':'+')+ks(Math.abs(pl));
+  const over=mk>be;bar.classList.toggle('over',over);ver.className='verdict '+(over?'bad':'ok');
+  ver.textContent=over?`At the market default rate this loan loses money: it can carry ${(be*100).toFixed(1)}% default, the market shows ${(mk*100).toFixed(0)}%. Your first-loan rule must pick customers well below the market rate, or change the amount or price.`:`At the market default rate this loan covers its losses. Check your own rate by month and by customer band before you raise limits.`;
+};
+['ka','kf','kc','kl'].forEach(id=>$(id).addEventListener('input',kcalc));kcalc();
+
 $('copy').addEventListener('click',async()=>{const b=$('copy'),a=b.dataset.a;let ok=false;try{await navigator.clipboard.writeText(a);ok=true}catch(e){const t=document.createElement('textarea');t.value=a;document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(e2){}t.remove();}b.innerHTML=ok?(lang==='zh'?'已複製':'Copied'):a;setTimeout(()=>{b.innerHTML='<span class="e">Copy email address</span><span class="z">複製電郵地址</span>'},2500);});
 setLang(lang);
 }
