@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When to Use a Blacklist, and When to Use a Rule · BellmanLoop blog</title>
+<meta name="description" content="After joining the anti-fraud team, I noticed that blacklists are used far more extensively than they were in credit underwriting.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="/#home"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 8a4 4 0 1 0 4-4" stroke="#6FB7E6" stroke-width="2.2" stroke-linecap="round"/><circle cx="8" cy="4" r="1.8" fill="#fff"/></svg></i>BellmanLoop</a>
+  <a class="l" href="/#home">Company</a>
+  <a class="l" href="/#hk-cds">Hong Kong money lenders</a>
+  <a class="l" href="/#ke-lenders">Kenya digital lenders</a>
+  <a class="l" href="/blog/" aria-current="page">Blog</a>
+  <a class="btn p" href="/#contact">Contact</a>
+</nav>
+<main class="band"><article class="wrap post">
+  <p class="meta"><a href="/blog/">Blog</a> · 4 Apr 2026 · 2 min read</p>
+  <h1>When to Use a Blacklist, and When to Use a Rule</h1>
+  
+  <p class="by">By John</p>
+  <div class="body"><p>After joining the anti-fraud team, I noticed that blacklists are used far more extensively than they were in credit underwriting. That observation led me to reflect on the difference between a blacklist and a rule.</p><p>For readers outside the risk management field, a blacklist is a finite set of objects, such as a user ID, device fingerprint, phone number, or identity card number. Entities on the blacklist are not allowed to use the product. A rule, by contrast, is a decision function: it takes an input and produces an outcome, such as pass, reject, or review.</p><p>Mathematically, both can be expressed as indicator functions:</p><p>R(x) = 1[C(x)]</p><p>where C(x) is some condition on x, and</p><p>R(x)=1[X in B]</p><p>where B is a list.</p><p>In this sense, a blacklist is simply a special case of a general rule in which the condition is set membership. Mathematically, both are the same type of object: they map an input to a decision. In practice, however, the distinction remains useful. The term <em>rule</em> usually refers to non-list-like logic, while <em>blacklist</em> refers to list-like logic based on explicit membership. The real question, then, is not whether a blacklist is a rule, but when we should rely on list-like rules and when non-list-like rules are more appropriate.</p><p>A blacklist is like a memory of bad actors. Once a bad actor is identified, the goal is to prevent them from exploiting the product again. But this only works under two conditions: first, we can identify them reliably; second, the identifier is not easy to replace or rotate. For that reason, blacklists are most suitable for high-confidence, confirmed cases tied to relatively durable identifiers. If our confidence is low, or if the identifier can be changed easily, a blacklist may do more harm than good by blocking legitimate users while doing little to stop the bad actor in the long run.</p><p>A non-list-like rule, by contrast, captures a more general pattern of risk. Someone rejected by the rule today may not be rejected tomorrow, because the decision depends on current attributes or behavior rather than fixed membership in a list. This makes rules more suitable when the signal is weaker, more probabilistic, or tied to identifiers that can be changed easily.</p><p>In practice, however, teams often blur the boundary between the two. Low-confidence signals or easily rotated identifiers are sometimes added to blacklists, which can create high false-positive rates. Conversely, even high-confidence bad actors are sometimes handled only through dynamic rules, leaving room for repeated breaches once the pattern changes or the rule is circumvented.</p><p>The key is to match the tool to the nature of the signal. A blacklist works best when the signal is strong and the identity is durable. A rule works better when the signal is less certain or when the adversary can easily change identifiers. Although the two are mathematically similar, they play different operational roles: a blacklist acts as memory, while a rule acts as generalized reasoning. Confusing the two can either block too many good users or allow known bad actors to return.</p></div>
+  <p class="end"><a href="/blog/">← All articles</a></p>
+</article></main>
+<footer class="band"><div class="wrap"><span>© 2026 BellmanLoop</span><a href="/#privacy">Privacy notice</a></div></footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "71627582e468454ebe79f28838c3251e"}'></script>
+</body>
+</html>

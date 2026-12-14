@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viewing Loan Core as a State Machine · BellmanLoop blog</title>
+<meta name="description" content="How computational theory reveals the hidden order behind lending systems.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="/#home"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 8a4 4 0 1 0 4-4" stroke="#6FB7E6" stroke-width="2.2" stroke-linecap="round"/><circle cx="8" cy="4" r="1.8" fill="#fff"/></svg></i>BellmanLoop</a>
+  <a class="l" href="/#home">Company</a>
+  <a class="l" href="/#hk-cds">Hong Kong money lenders</a>
+  <a class="l" href="/#ke-lenders">Kenya digital lenders</a>
+  <a class="l" href="/blog/" aria-current="page">Blog</a>
+  <a class="btn p" href="/#contact">Contact</a>
+</nav>
+<main class="band"><article class="wrap post">
+  <p class="meta"><a href="/blog/">Blog</a> · 19 Oct 2025 · 6 min read</p>
+  <h1>Viewing Loan Core as a State Machine</h1>
+  <p class="lead">How computational theory reveals the hidden order behind lending systems.</p>
+  <p class="by">By John</p>
+  <div class="body"><p>Loan management systems — or <em>loan core</em> — form the backbone of financial institutions. They govern the business logic behind loan creation, approval, disbursement, and repayment — in short, the entire loan cycle.</p><p>In abstract form, a loan core defines the <em>states</em> of a loan, the <em>actions</em> that can be taken (by users or by the system through auto-triggers), and the <em>transitions</em> between these states. When I began learning more about computational theory, it struck me that a loan core is, at its essence, a <strong>state machine</strong>.</p><p>It has to be — because a computer itself is a state machine. Viewing loan core from the lens of computational theory not only gives a formal framework for understanding how it works, but also helps navigate the various implementations across institutions. Beneath all the different designs and data structures, the logic can be abstracted into one thing: a finite state machine.</p><div><hr/></div><h3><strong>A Simplified Loan Core Example</strong></h3><p>Consider a minimal version of a loan core system.</p><p>A new loan starts in an initial state and moves through a sequence of states based on user actions or automated events:</p><pre><code><code>[start] → (create) → [Pending] → (approve) → [Approved] → (disburse) → [Active] → (full repayment) → [Closed]
+                            ↘ (reject)
+                              [Rejected]
+</code></code></pre><p>Each arrow represents a <em>transition</em> triggered by an event such as “approve” or “disburse.” The machine ensures that only valid transitions occur — for example, a loan can’t be disbursed before it’s approved.</p><p>A <strong>finite state machine (FSM)</strong> is, by definition, a machine that — at any given moment — is in a single state. When it receives an input, it looks up its transition table to determine the next state, and possibly what output or action to produce.</p><div><hr/></div><h3><strong>Formal Definition</strong></h3><p>Formally, a finite state machine can be defined as a five-tuple:</p><div class="math"><span><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mo stretchy="false">(</mo><mi>Q</mi><mo separator="true">,</mo><mi mathvariant="normal">Σ</mi><mo separator="true">,</mo><mi>δ</mi><mo separator="true">,</mo><msub><mi>q</mi><mn>0</mn></msub><mo separator="true">,</mo><mi>F</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">M = (Q, \Sigma, \delta, q_0, F)</annotation></semantics></math></span></div><p></p><p>where:</p><ul><li><p><strong>Q</strong> is the finite set of states.</p></li><li><p><strong>Σ</strong> is the finite set of possible inputs (the <em>alphabet</em>).</p></li><li><p><strong>δ</strong> is the transition function: ( Q × Σ → Q ).</p></li><li><p><strong>q₀</strong> ∈ <strong>Q</strong> is the start state.</p></li><li><p><strong>F</strong> ⊆ <strong>Q</strong> is the set of accept (or terminal) states.</p></li></ul><p>Applying this to our loan core system:</p><ul><li><p><strong>Q = { null, pending, approved, rejected, active, closed }</strong></p></li><li><p><strong>Σ = { create, approve, reject, disburse, full_repayment }</strong></p></li><li><p><strong>q₀ = null (start)</strong></p></li><li><p><strong>F = { rejected, closed }</strong></p></li></ul><div><hr/></div><h3><strong>Transition Table</strong></h3><div><figure><div><picture><img alt="" loading="lazy" src="/blog/img/81ae7d94581c.jpg"/></picture></div></figure></div><p>This simple table captures the essence of loan lifecycle logic — an ordered system of possible transitions bounded by rules. In practice, real-world loan cores are <strong>extended finite state machines (EFSMs)</strong>, enriched with context variables, conditions, and side effects (for example, disbursing funds, updating ledgers, or sending notifications). But at their core, they remain recognizable as state machines — systems that transition deterministically between defined states.</p><div><hr/></div><h2><strong>From Theory to Reality: Apache Fineract</strong></h2><p>One open-source example that demonstrates this beautifully is <strong>Apache Fineract</strong>, a microfinance and loan management platform.<br/>Fineract implements an extended state machine for loan lifecycle management. Each state (like <em>Approved</em>, <em>Active</em>, or <em>Overpaid</em>) can respond to a wide range of <em>events</em> — such as disbursal, repayment, write-off, or reschedule.</p><p>The following <strong>state transition matrix</strong> illustrates how complex this system becomes once we consider real-world business rules.</p><h3><strong>State Transition Matrix</strong></h3><h4>Complete δ(Q, Σ) Matrix</h4><p>This matrix shows <strong>all possible (state, event)</strong> combinations. Each cell contains the resulting state or an indicator of how the system handles that input. (This summary is genreated by Claude Code)</p><pre><code><code>Legend:
+✓ = Valid transition (always allowed)
+C = Conditional transition (depends on context)
+- = Invalid/blocked transition
+A = Auto-transition (system-triggered)
+
+Event Abbreviations:
+CR=CREATED, RJ=REJECTED, AP=APPROVED, WD=WITHDRAWN, DB=DISBURSED
+AU=APPROVAL_UNDO, DU=DISBURSAL_UNDO, CP=CHARGE_PAYMENT, RW=REPAYMENT_OR_WAIVER
+RF=REPAID_IN_FULL, WO=WRITE_OFF, WU=WRITE_OFF_UNDO, RS=RESCHEDULE
+OV=OVERPAYMENT, CA=CHARGE_ADDED, CX=CHARGE_ADJUSTMENT, CB=CHARGEBACK
+AT=ADJUST_TRANSACTION, IT=INITIATE_TRANSFER, RT=REJECT_TRANSFER
+WT=WITHDRAW_TRANSFER, CR=CREDIT_BALANCE_REFUND
+</code></code></pre><h4>Main Transition Matrix</h4><div><figure><div><picture><img alt="" loading="lazy" src="/blog/img/13324ddb8583.jpg"/></picture></div></figure></div><pre><code><code>From: SUBMITTED_AND_PENDING_APPROVAL (100)
+├─ LOAN_REJECTED         → REJECTED (500)
+├─ LOAN_APPROVED         → APPROVED (200)
+└─ LOAN_WITHDRAWN        → WITHDRAWN_BY_CLIENT (400)
+
+From: APPROVED (200)
+├─ LOAN_DISBURSED        → ACTIVE (300)
+└─ LOAN_APPROVAL_UNDO    → SUBMITTED_AND_PENDING_APPROVAL (100)
+
+From: ACTIVE (300)
+├─ LOAN_DISBURSAL_UNDO   → APPROVED (200)
+├─ WRITE_OFF_OUTSTANDING → CLOSED_WRITTEN_OFF (601)
+├─ LOAN_RESCHEDULE       → CLOSED_RESCHEDULE_OUTSTANDING_AMOUNT (602)
+├─ LOAN_INITIATE_TRANSFER→ TRANSFER_IN_PROGRESS (303)
+├─ REPAID_IN_FULL (auto) → CLOSED_OBLIGATIONS_MET (600) [if balance=0, charges paid]
+└─ LOAN_OVERPAYMENT (auto)→ OVERPAID (700) [if totalOverpaid&gt;0]
+
+From: OVERPAID (700)
+├─ LOAN_CREDIT_BALANCE_REFUND (auto) → CLOSED_OBLIGATIONS_MET (600) [if refunded]
+├─ LOAN_CHARGE_PAYMENT   → ACTIVE (300) [if creates outstanding]
+├─ LOAN_REPAYMENT_OR_WAIVER → ACTIVE (300) [if creates outstanding]
+├─ LOAN_CHARGEBACK       → ACTIVE (300)
+└─ REPAID_IN_FULL        → CLOSED_OBLIGATIONS_MET (600) [if conditions met]
+
+From: CLOSED_OBLIGATIONS_MET (600)
+├─ LOAN_DISBURSED        → ACTIVE (300) [multi-disburse only]
+├─ LOAN_CHARGE_ADDED     → ACTIVE (300)
+├─ LOAN_CHARGEBACK       → ACTIVE (300)
+├─ LOAN_CHARGE_ADJUSTMENT→ OVERPAID (700) [if creates overpayment]
+├─ LOAN_CHARGE_PAYMENT   → ACTIVE (300) [if creates outstanding]
+├─ LOAN_REPAYMENT_OR_WAIVER → ACTIVE (300) [if creates outstanding]
+├─ LOAN_ADJUST_TRANSACTION → ACTIVE (300) or OVERPAID (700) [depends on result]
+└─ LOAN_OVERPAYMENT (auto)→ OVERPAID (700) [if totalOverpaid&gt;0]
+
+From: CLOSED_WRITTEN_OFF (601)
+├─ WRITE_OFF_OUTSTANDING_UNDO → ACTIVE (300)
+└─ LOAN_ADJUST_TRANSACTION → ACTIVE (300) or OVERPAID (700) [depends on result]
+
+From: CLOSED_RESCHEDULE_OUTSTANDING_AMOUNT (602)
+└─ LOAN_ADJUST_TRANSACTION → ACTIVE (300) or OVERPAID (700) [depends on result]
+
+From: TRANSFER_IN_PROGRESS (303)
+├─ LOAN_REJECT_TRANSFER  → TRANSFER_ON_HOLD (304)
+└─ LOAN_WITHDRAW_TRANSFER→ ACTIVE (300)
+
+From: REJECTED (500)
+└─ [No transitions - terminal]
+
+From: WITHDRAWN_BY_CLIENT (400)
+└─ [No transitions - terminal]
+
+From: TRANSFER_ON_HOLD (304)
+└─ [No transitions - terminal]</code></code></pre><div><hr/></div><h3><strong>Seeing Systems as State Machines</strong></h3><p>Modeling a system as a state machine is not just an academic exercise — it’s a way of <em>thinking</em>. It forces every assumption about what can happen, when, and under what conditions to become explicit. The loan core stops being a black box of code and business rules, and turns into a living map of states and transitions. You can reason about it, test it, simulate it, and explain it. Most importantly, it gives teams a shared grammar for complexity — engineers, risk analysts, and operations staff can finally point to the same table and agree on what “Active” or “Closed” really means.</p><div><hr/></div><h3><strong>Beyond the State Machine</strong></h3><p>The state machine captures the <em>skeleton</em> of the loan core — the structure of states and valid transitions. But the living body of the system includes many other organs working in sync.</p><p><br/>At the heart of it are <strong>transaction functions</strong> that handle money movement: <em>disbursement</em>, <em>repayment</em>, <em>fees</em>, and <em>penalties</em>. Each of these operations changes not only account balances but also the loan’s internal context — triggering new transitions in the state machine.</p><p>Surrounding this are <strong>repayment schedule generators</strong>, which determine expected installments and interest accruals; and <strong>fee and penalty managers</strong>. Beyond the core logic, other crucial layers complete the ecosystem:</p><ul><li><p><strong>Account management</strong>, which maintains borrower and product relationships.</p></li><li><p><strong>Accounting</strong>, which records journal entries and enforces financial integrity.</p></li><li><p><strong>API and service layers</strong>, which expose the system’s functions to external modules like mobile apps or credit platforms.</p></li></ul><p>Thinking in FSM terms doesn’t replace these subsystems — it organizes them. The state machine becomes the <em>control plane</em> that orchestrates when and how these modules act. By defining the legal transitions clearly, every financial operation — from posting a repayment to writing off a loan — has a well-defined place in the broader choreography.</p><div><hr/></div><h3><strong>Further Reading</strong></h3><p>Much of the formalism behind state machines and computation comes from the field of <strong>automata theory</strong> — the mathematical study of what can be computed and how.</p><p><br/>For readers who want to go deeper into this foundation, <em>Michael Sipser’s</em> classic textbook, <em>Introduction to the Theory of Computation (Third Edition)</em>, remains one of the clearest and most intuitive introductions. It covers finite automata, regular languages, Turing machines, and the limits of computation — ideas that quietly shape how systems like loan cores can be reasoned about, formalized, and proven correct.</p><p></p><p>For those keen to bridge theory with real-world patterns, I highly recommend the chapter <strong>“State”</strong> on the site <em>Game Programming Patterns</em> by Robert Nystrom (available online at <a href="https://gameprogrammingpatterns.com/state.html?utm_source=chatgpt.com" rel="noopener" target="_blank">gameprogrammingpatterns.com/state.html</a>). It introduces <strong>finite state machines (FSMs)</strong> and the related <strong>State design pattern</strong> in the context of game development—illustrating how the abstract mathematical concepts map directly into software architecture and everyday programming.</p></div>
+  <p class="end"><a href="/blog/">← All articles</a></p>
+</article></main>
+<footer class="band"><div class="wrap"><span>© 2026 BellmanLoop</span><a href="/#privacy">Privacy notice</a></div></footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "71627582e468454ebe79f28838c3251e"}'></script>
+</body>
+</html>

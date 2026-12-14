@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Risk Metric Translation Layer: Why Precision and FPR Aren&#x27;t Mirror Images · BellmanLoop blog</title>
+<meta name="description" content="Sometimes, I found it inefficient to communicate the antifraud team&#x27;s performance metrics, such as precision and false positive rate, to other teams or even within the antifraud team.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="/#home"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 8a4 4 0 1 0 4-4" stroke="#6FB7E6" stroke-width="2.2" stroke-linecap="round"/><circle cx="8" cy="4" r="1.8" fill="#fff"/></svg></i>BellmanLoop</a>
+  <a class="l" href="/#home">Company</a>
+  <a class="l" href="/#hk-cds">Hong Kong money lenders</a>
+  <a class="l" href="/#ke-lenders">Kenya digital lenders</a>
+  <a class="l" href="/blog/" aria-current="page">Blog</a>
+  <a class="btn p" href="/#contact">Contact</a>
+</nav>
+<main class="band"><article class="wrap post">
+  <p class="meta"><a href="/blog/">Blog</a> · 7 Feb 2026 · 2 min read</p>
+  <h1>The Risk Metric Translation Layer: Why Precision and FPR Aren&#x27;t Mirror Images</h1>
+  
+  <p class="by">By John</p>
+  <div class="body"><p>Sometimes, I found it inefficient to communicate the antifraud team's performance metrics, such as precision and false positive rate, to other teams or even within the antifraud team. It is because those words are also used loosely in everyday communication. I said, “Our policy precision is 90%.” The counterpart replied, “10% false positive rate is too high to accept.” You know there is a gap in the understanding of precision and false positive rate (FPR). </p><p>On the business side, when they say “10% FPR is too high,” they mean: out of all the good users, how many are falsely labelled as bad? They worried about user experience. On the risk side, when we say “precision is 90%”, we mean: out of all the users who are being labelled as bad, how many are actually bad?. We are concerned about the performance of the models/rules themselves. By deriving the relationship, we can bridge the gaps between two metrics.</p><p>Let’s revisit the <a href="/blog/auc-ks-precision-and-recall-a-risk/">two-room analogy</a> for intuitive understanding. FPR only cares about the good users’ room (N). If FPR increases, the absolute number of false positives increases. Precision [TP/(TP+FP)]will drop as well because the denominator became larger. But let’s keep precision constant since we want to find the relationship between the two. This forces the model to capture more TP. In other words, recall (TP/P) must increase. Finally, since FPR and recall are just ratios, the relative number of N and P also affects the relationship, a.ka. prevalence [P/(P+N)].  To summarize, precision and FPR are connected by recall and prevalence. 90% precision does not imply an FPR of 10%, because we must also account for recall and the natural fraud rate (prevalence). </p><p>Mathematically, we can derive the relationship as:</p><div class="math"><span><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable columnalign="right left" columnspacing="0em" rowspacing="0.25em"><mtr><mtd class="mtr-glue"></mtd><mtd><mstyle displaystyle="true" scriptlevel="0"><mrow><mi>p</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi></mrow></mstyle></mtd><mtd><mstyle displaystyle="true" scriptlevel="0"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow></mstyle></mtd><mtd class="mtr-glue"></mtd><mtd class="mml-eqn-num"></mtd></mtr><mtr><mtd class="mtr-glue"></mtd><mtd><mstyle displaystyle="true" scriptlevel="0"><mrow></mrow></mstyle></mtd><mtd><mstyle displaystyle="true" scriptlevel="0"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>N</mi><mo>⋅</mo><mi>F</mi><mi>P</mi><mi>R</mi></mrow></mfrac></mrow></mstyle></mtd><mtd class="mtr-glue"></mtd><mtd class="mml-eqn-num"></mtd></mtr><mtr><mtd class="mtr-glue"></mtd><mtd><mstyle displaystyle="true" scriptlevel="0"><mrow></mrow></mstyle></mtd><mtd><mstyle displaystyle="true" scriptlevel="0"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mi>P</mi><mo>⋅</mo><mi>R</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi></mrow><mrow><mi>P</mi><mo>⋅</mo><mi>R</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi><mo>+</mo><mi>N</mi><mo>⋅</mo><mi>F</mi><mi>P</mi><mi>R</mi></mrow></mfrac></mrow></mstyle></mtd><mtd class="mtr-glue"></mtd><mtd class="mml-eqn-num"></mtd></mtr><mtr><mtd class="mtr-glue"></mtd><mtd><mstyle displaystyle="true" scriptlevel="0"><mrow></mrow></mstyle></mtd><mtd><mstyle displaystyle="true" scriptlevel="0"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mi>θ</mi><mo>⋅</mo><mi>R</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi></mrow><mrow><mi>θ</mi><mo>⋅</mo><mi>R</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>⋅</mo><mi>F</mi><mi>P</mi><mi>R</mi></mrow></mfrac></mrow></mstyle></mtd><mtd class="mtr-glue"></mtd><mtd class="mml-eqn-num"></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align}
+precision &amp;= \frac{TP}{TP + FP} \\
+&amp;= \frac{TP}{TP + N \cdot FPR} \\
+&amp;= \frac{P \cdot Recall}{P \cdot Recall + N \cdot FPR} \\
+&amp;= \frac{\theta \cdot Recall}{\theta \cdot Recall + (1-\theta )\cdot FPR}
+\end{align}</annotation></semantics></math></span></div><p>where theta is the prevalence.</p><p>Consider the following scenarios to consolidate the intuition, assuming the model is reasonably good (both precision and recall are high):</p><ul><li><p>FPR is low, and precision is high when prevalence is low.</p></li><li><p>FPR and precision are high when prevalence is high.</p></li></ul><p>You may already notice that even if model performance is poor, FPR can be low if prevalence is very low. For example, if the prevalence is 0.1%, the recall is 10%, the precision is 20%, and the FPR is only 0.04%.</p><p>Finally, the question is which number should we use. I think both should be reported separately, as the audiences are different. For the risk team, we should focus on precision and recall, as they are directly linked to model/policy performance. However, we should also check FPR as it affects the user experience.</p><p></p><p></p></div>
+  <p class="end"><a href="/blog/">← All articles</a></p>
+</article></main>
+<footer class="band"><div class="wrap"><span>© 2026 BellmanLoop</span><a href="/#privacy">Privacy notice</a></div></footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "71627582e468454ebe79f28838c3251e"}'></script>
+</body>
+</html>

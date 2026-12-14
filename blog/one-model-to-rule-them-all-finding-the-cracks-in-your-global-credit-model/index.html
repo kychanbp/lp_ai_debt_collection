@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Model to Rule Them All? Finding the Cracks in Your Global Credit Model · BellmanLoop blog</title>
+<meta name="description" content="There&#x27;s an ongoing debate about whether multiple specialized models or a single global model is better for credit risk modeling.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="/#home"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 8a4 4 0 1 0 4-4" stroke="#6FB7E6" stroke-width="2.2" stroke-linecap="round"/><circle cx="8" cy="4" r="1.8" fill="#fff"/></svg></i>BellmanLoop</a>
+  <a class="l" href="/#home">Company</a>
+  <a class="l" href="/#hk-cds">Hong Kong money lenders</a>
+  <a class="l" href="/#ke-lenders">Kenya digital lenders</a>
+  <a class="l" href="/blog/" aria-current="page">Blog</a>
+  <a class="btn p" href="/#contact">Contact</a>
+</nav>
+<main class="band"><article class="wrap post">
+  <p class="meta"><a href="/blog/">Blog</a> · 26 Aug 2025 · 2 min read</p>
+  <h1>One Model to Rule Them All? Finding the Cracks in Your Global Credit Model</h1>
+  
+  <p class="by">By John</p>
+  <div class="body"><div><figure><div><div><picture><img alt="" loading="lazy" src="/blog/img/4b44598f6281.jpg"/></picture><div></div></div></div></figure></div><p>There's an ongoing debate about whether multiple specialized models or a single global model is better for credit risk modeling. I'm exploring this question within a company I'm working with, as I'm not sure if it's been addressed elsewhere. I think similar discussions happen in other supervised learning applications, too. I don't have a definitive answer yet, but I recently found a systematic way to highlight the weakness of the global model when applied to different samples.</p><p>According to machine learning theory, we can achieve low test error with enough data from the same sample distribution. However, supervised learning falls apart when the sample distribution changes. In the credit industry, this often happens due to differences in how users are acquired, data availability (for users with limited credit history), product offerings (like only offering premium products to certain users), and similar factors. In reality, we've consistently seen the global model perform worse in specific user groups.</p><p>Let's analyze the global model's weaknesses and strengths by pinpointing the segments that deviate the most from the average. A decision tree is well-suited for this task, as its output is a precise segmentation. However, the challenge arises when we don't have access to the label, such as KS, prior to segmenting. In essence, we're searching for segments that maximize the difference in KS (or other performance metrics of interest). Unfortunately, there's no existing sklearn package that can handle this. Fortunately, I discovered an "old school" method that achieves this: <strong>model-based</strong> recursive partitioning, which has an R implementation through <a href="https://cran.r-project.org/web/packages/partykit/index.html" rel="noopener" target="_blank">partykit</a>.</p><h2>Model-based Recursive Partitioning (MOB)</h2><p>Model-based recursive partitioning brings together recursive partitioning, which uses decision trees, and parametric statistical models, such as linear regression and logistic regression.</p><p>Aspect Standard Decision Tree Model-Based Recursive Partitioning <strong>Terminal node content</strong> Constant value/class Parametric model (e.g., linear regression) <strong>Flexibility within nodes</strong> None - same prediction for all Model adapts to local patterns <strong>Parameters estimated</strong> One per node Multiple per node (model coefficients) <strong>Relationship modeling</strong> Only through splits Splits + local relationships <strong>Interpretability</strong> Simple rules Rules + local model effects</p><p>MOB begins with a global model, such as linear regression across all data. It then tests for parametric instability, checking if model parameters vary significantly across different subgroups. If the parameters differ significantly, the model splits the data and estimates separate models for each subgroup. This process repeats recursively.</p><p>My use case fits the model because performance can be represented as a parametric model. For instance, KS can be estimated by the slope of default rate versus model score. Missing data rate can be expressed as the weighted missing rate of the model's top features. Calibration accuracy can be represented by logit(E[Y|p̂]) = α + β·logit(p̂), and perfect calibration is achieved when α = 0 and β = 1.</p><h2>Results</h2><p>Although I'm not allowed to share the actual results, the model is doing a good job identifying user segments that show notable performance differences. The results also make sense and are easy to understand.</p><h2>Reference</h2><ul><li><p><a href="https://lists.nicholas.duke.edu/sympa/arc/mget-help/2017-03/msg00001/Strobel_2009_Introduction_To_Recursive_Partitioning.pdf" rel="noopener" target="_blank">An Introduction to Recursive Partitioning</a></p></li><li><p><a href="https://www.zeileis.org/papers/Zeileis+Hothorn+Hornik-2008.pdf" rel="noopener" target="_blank">Model-based Recursive Partitioning</a></p></li></ul></div>
+  <p class="end"><a href="/blog/">← All articles</a></p>
+</article></main>
+<footer class="band"><div class="wrap"><span>© 2026 BellmanLoop</span><a href="/#privacy">Privacy notice</a></div></footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "71627582e468454ebe79f28838c3251e"}'></script>
+</body>
+</html>
