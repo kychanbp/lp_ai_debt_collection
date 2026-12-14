@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can You Solve This? Calculating KS from a Quarter-Circle ROC Curve · BellmanLoop blog</title>
+<meta name="description" content="I recently came across an interesting interview question that bridges geometry and risk modeling: “If a model’s ROC curve is a perfect concave down quarter-circle, what is its KS value?”">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="/#home"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 8a4 4 0 1 0 4-4" stroke="#6FB7E6" stroke-width="2.2" stroke-linecap="round"/><circle cx="8" cy="4" r="1.8" fill="#fff"/></svg></i>BellmanLoop</a>
+  <a class="l" href="/#home">Company</a>
+  <a class="l" href="/#hk-cds">Hong Kong money lenders</a>
+  <a class="l" href="/#ke-lenders">Kenya digital lenders</a>
+  <a class="l" href="/blog/" aria-current="page">Blog</a>
+  <a class="btn p" href="/#contact">Contact</a>
+</nav>
+<main class="band"><article class="wrap post">
+  <p class="meta"><a href="/blog/">Blog</a> · 11 Jan 2026 · 2 min read</p>
+  <h1>Can You Solve This? Calculating KS from a Quarter-Circle ROC Curve</h1>
+  
+  <p class="by">By John</p>
+  <div class="body"><p>I recently came across an <a href="https://zhuanlan.zhihu.com/p/367772812" rel="noopener" target="_blank">interesting interview question</a> that bridges geometry and risk modeling: “If a model’s ROC curve is a perfect concave down quarter-circle, what is its KS value?”</p><p>In my <a href="/blog/auc-ks-precision-and-recall-a-risk/">last post</a>, I discussed the relationship between AUC and KS. Let’s build on that foundation to tackle this new question. Let’s recap the key concepts:</p><ul><li><p><strong>ROC Curve</strong>: A plot of the true positive rate against the false positive rate. A good model’s ROC curve bows towards the top-left corner because it maximizes true positives while minimizing false positives.</p></li><li><p><strong>KS Statistic</strong>: The maximum vertical distance between the cumulative distribution functions (CDFs) of the positive and negative classes. It quantifies how well the model separates the two classes.</p></li></ul><p>The <strong>key insight</strong> to solving this problem lies in the fact that the true positive rate is the same as the cumulative distribution function (CDF) for the positive class, and the false positive rate is the CDF for the negative class. Therefore, the KS statistic can be expressed as: <em>KS</em>=max(<em>TPR</em>−<em>FPR</em>). (Please refer to <a href="/blog/auc-ks-precision-and-recall-a-risk/">my previous post</a> for a detailed explanation of this relationship.)</p><p>The equation for a circle centered at (<em>h</em>,<em>k</em>) with radius <em>r</em> is: (x-h)^2 + (y-k)^2 = r^2. For a quarter-circle ROC curve centered at (1,0) with radius 1, the equation simplifies to: (x-1)^2 + y^2 = 1. Rearranging gives us: </p><div class="math"><span><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msqrt><mrow><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>2</mn><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">y = \sqrt{1 - (x - 1)^2} = \sqrt{2x - x^2}</annotation></semantics></math></span></div><p>To find the KS value, we need to maximize <em>y</em> − <em>x</em> over the interval [0,1]. This leads us to the function: </p><div class="math"><span><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt><mrow><mn>2</mn><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">f(x) = \sqrt{2x - x^2} - x</annotation></semantics></math></span></div><p>. Taking the derivative and setting it to zero gives us the critical points:</p><div class="math"><span><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo lspace="0em" mathvariant="normal" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>x</mi></mrow><msqrt><mrow><mn>2</mn><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt></mfrac><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f'(x) = \frac{1 - x}{\sqrt{2x - x^2}} - 1 = 0</annotation></semantics></math></span></div><p>Solving this equation, we find: </p><div class="math"><span><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msqrt><mn>2</mn></msqrt><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">x = 1 - \frac{\sqrt{2}}{2}</annotation></semantics></math></span></div><p> (Discarded another solution because the range of <em>x</em> is [0,1]).</p><p>Plugging this back into our function, we calculate:</p><div class="math"><span><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>S</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msqrt><mn>2</mn></msqrt><mn>2</mn></mfrac><mo>−</mo><mrow><mo fence="true">(</mo><mn>1</mn><mo>−</mo><mfrac><msqrt><mn>2</mn></msqrt><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><msqrt><mn>2</mn></msqrt><mo>−</mo><mn>1</mn><mo>≈</mo><mn>0.414</mn></mrow><annotation encoding="application/x-tex">KS = f(x) = \frac{\sqrt{2}}{2} - \left(1 - \frac{\sqrt{2}}{2}\right) = \sqrt{2} - 1 \approx 0.414</annotation></semantics></math></span></div><p>If you can follow this reasoning and arrive at the same conclusion, congratulations! You’ve successfully connected geometric intuition with statistical modeling. The key learning of the question is that KS alone does not fully capture model performance. It only anchors the shape of the ROC curve.</p></div>
+  <p class="end"><a href="/blog/">← All articles</a></p>
+</article></main>
+<footer class="band"><div class="wrap"><span>© 2026 BellmanLoop</span><a href="/#privacy">Privacy notice</a></div></footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "71627582e468454ebe79f28838c3251e"}'></script>
+</body>
+</html>

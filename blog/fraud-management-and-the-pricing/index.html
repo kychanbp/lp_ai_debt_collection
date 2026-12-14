@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraud Management and the Pricing of Tail Risk · BellmanLoop blog</title>
+<meta name="description" content="Why tail risk is often underpriced and common fraud metrics can be misleading">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="/#home"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 8a4 4 0 1 0 4-4" stroke="#6FB7E6" stroke-width="2.2" stroke-linecap="round"/><circle cx="8" cy="4" r="1.8" fill="#fff"/></svg></i>BellmanLoop</a>
+  <a class="l" href="/#home">Company</a>
+  <a class="l" href="/#hk-cds">Hong Kong money lenders</a>
+  <a class="l" href="/#ke-lenders">Kenya digital lenders</a>
+  <a class="l" href="/blog/" aria-current="page">Blog</a>
+  <a class="btn p" href="/#contact">Contact</a>
+</nav>
+<main class="band"><article class="wrap post">
+  <p class="meta"><a href="/blog/">Blog</a> · 8 Mar 2026 · 3 min read</p>
+  <h1>Fraud Management and the Pricing of Tail Risk</h1>
+  <p class="lead">Why tail risk is often underpriced and common fraud metrics can be misleading</p>
+  <p class="by">By John</p>
+  <div class="body"><p>As a new fraud manager, I started reflecting on the fundamental principles of fraud management. I began by looking into the metrics commonly used by fraud teams, such as precision, FPR, and recall. However, I soon realized how difficult it is to set KPIs in fraud because of a core paradox: <strong>a<a href="/blog/absence-of-evidence-evidence-of-absence/">bsence of evidence is not evidence of absence</a></strong><a href="/blog/absence-of-evidence-evidence-of-absence/">.</a></p><p>In this blog post, I want to go one step further and discuss the causes of this paradox, and why I believe it is extremely dangerous to optimize fraud management primarily around <a href="/blog/auc-ks-precision-and-recall-a-risk/">precision, FPR, and recall</a>.</p><p><strong>Fraud events often have the following characteristics:</strong></p><ul><li><p>The frequency of fraud is small relative to the total number of events. At least, if the business is still surviving.</p></li><li><p>The loss from fraud is often many orders of magnitude larger than other types of loss, such as credit loss per event. A single fraud incident can wipe out a month’s profit.</p></li><li><p>The real damage usually comes from previously unknown attack vectors.</p></li><li><p>Fraud events happen more often than we think. When we say “low frequency,” we may imagine once every few years. In reality, they may happen much more often.</p></li></ul><p>The consequences are as follows.</p><p><strong>First Order Consequences</strong></p><ul><li><p>A 99.99% recall may still not be enough, because the remaining 0.01% of uncaptured fraud can still put the business at risk.</p></li><li><p>The absence of observed fraud events can create a false sense of security, even though only one disconfirming event is needed to reject the proposition that we are safe.</p></li><li><p>Thinking only in terms of frequency can put us in grave danger. First, we may assume fraud events are like 4-sigma events—rare and exceptional—when in fact they happen far more often, perhaps even every day. Second, even a truly rare event can still hurt the business badly because of the scale of exposure.</p></li><li><p>Fraud events cannot be treated in isolation, because the business may never fully recover from a large incident. There is path dependency.</p></li></ul><p><strong>Second Order Consequences</strong></p><ul><li><p>Focusing too much on precision, FPR, and recall is dangerous. These metrics can miss the small fraction of unknown risks that may cause losses 1000 times larger than what we are prepared for.</p></li><li><p>Similarly, machine learning models are not sufficient for dealing with extreme unknowns. Over-focusing on deploying more advanced models can shift attention away from what truly matters.</p></li><li><p>Average risk can be highly misleading. It changes dramatically once an outlier occurs, and those outliers are often both more frequent and much larger than people expect. Monitoring average risk alone can create a false sense of security.</p></li><li><p>Frequency-based caps, such as the number of transactions allowed, are conceptually incomplete because a single event can still wipe you out.</p></li></ul><p><strong>Strategy</strong></p><p>Are we doomed then? Not necessarily.</p><p>Although it is nearly impossible to predict or control exactly when fraud will happen, exposure can still be controlled. I would argue that the primary responsibility of a fraud team is to <strong>cap the downside of the business</strong>. In the process, the team should also aim to reduce the premium paid for that protection—for example, by lowering false positives. But uncapped exposure is non-negotiable.</p><p>A cap may look too simple, but we are not here to impress our peers.</p><p>Finally, fraud risk practitioners deserve more respect. In many ways, the fraud team is effectively the seller of a put option, while the business is the buyer. The fraud team’s upside is capped. The best outcome it can possibly deliver is close to 100% recall, which is impossible to achieve in practice. Yet its downside is theoretically uncapped. When an extreme event happens, the fraud team is often the one blamed.</p><p>At the same time, the premium paid for this protection—not in salary, but in lost business opportunities—is often mispriced relative to the guarantee the fraud team is expected to provide. The business tends to focus on frequency: fraud is unlikely, so why sacrifice business volume to manage a “long-tail” event? Fraud teams, by contrast, have to focus on magnitude.</p></div>
+  <p class="end"><a href="/blog/">← All articles</a></p>
+</article></main>
+<footer class="band"><div class="wrap"><span>© 2026 BellmanLoop</span><a href="/#privacy">Privacy notice</a></div></footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "71627582e468454ebe79f28838c3251e"}'></script>
+</body>
+</html>
