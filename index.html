@@ -1,358 +1,308 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BellmanLoop | Smart, Scalable, Cost-Effective Debt Collection</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
-    
-    <!-- Base styles -->
-    <link rel="stylesheet" href="styles.css">
-    
-    <!-- External resources -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-    
-    <!-- Base URL for GitHub Pages -->
-    <base href=".">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BellmanLoop: HK CDS Cut-off Card</title>
+<meta name="claude:search" content="Company website for BellmanLoop, a small credit risk practice for lenders, with its first product page for Hong Kong licensed money lenders preparing for Credit Data Smart and the debt servicing ratio cap. Visitors try a DSR calculator that sizes a loan to fit the cap, read the lender pain points, the three-step offer and FAQ, in English or Traditional Chinese. Ink and indigo product-site style. Prices are quoted after a free note.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0A0E14);--bg2:light-dark(#F6F8FB,#0F141C);--ink:light-dark(#0B0E14,#E6EAF2);--ink2:light-dark(#1A1F2B,#C3CAD6);--mut:light-dark(#5B6472,#8A93A3);--line:light-dark(#E2E7EE,#262C39);--pri:light-dark(#4F46E5,#8B83FF);--pri-bg:light-dark(#EEEDFD,#1E1B33);--cy:light-dark(#0891B2,#22D3EE);--ok:light-dark(#0A7D34,#2BD576);--no:light-dark(#C2362F,#FF5A52);--ph:light-dark(#FBF1E0,#2B210C);--ph-ink:light-dark(#8A5200,#FFB020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans TC",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html[data-l=zh] .e,html:not([data-l=zh]) .z{display:none}
+a{color:var(--pri)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(32px,4.5vw,72px) max(5vw,16px)}
+.draft{background:var(--ph);color:var(--ph-ink);font-size:14px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo i{width:28px;height:28px;border-radius:8px;background:#0B0E14;display:grid;place-items:center}
+nav a.l{color:var(--ink2);text-decoration:none;font-size:15px;font-weight:500}
+nav a.l:hover,nav a.l[aria-current]{color:var(--pri)}
+.lang{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;min-height:40px;padding:0 12px;font:600 14px Inter,"Noto Sans TC",sans-serif;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:650;font-size:15px;text-decoration:none;border:1px solid transparent;white-space:nowrap;cursor:pointer}
+.btn.p{background:#4F46E5;color:#fff}.btn.p:hover{filter:brightness(1.08)}
+.btn.s{border-color:var(--line);color:var(--ink);background:var(--bg)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,.lang:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.06;letter-spacing:-.025em;margin:0 0 18px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:0 0 6px;font-weight:750}
+.lead{font-size:18px;color:var(--ink2);max-width:36em;margin:0 0 26px}
+.sub{color:var(--mut);max-width:46em;margin:0 0 28px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:16px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.facts b{display:block;font-size:24px;letter-spacing:-.01em}
+.facts span{font-size:14px;color:var(--mut)}
+.facts b span{font-size:inherit;color:inherit}
+/* calculator */
+.calc{background:#0B0E14;color:#E6EAF2;border-radius:18px;padding:clamp(20px,3vw,30px);border:1px solid #262C39}
+.calc h3{color:#fff;font-size:18px}
+.calc .note{font-size:13px;color:#8A93A3;margin:4px 0 16px}
+.in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.in label{display:grid;gap:4px;font-size:13px;color:#C3CAD6}
+.in input{font:600 16px Inter,sans-serif;background:#0F141C;color:#fff;border:1px solid #333B4B;border-radius:10px;min-height:44px;padding:0 12px;width:100%}
+.meter{margin:20px 0 8px;height:16px;background:#1A2030;border-radius:99px;position:relative;overflow:visible}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#22D3EE;transition:width .3s}
+.meter i.over{background:#FF5A52}
+.meter u{position:absolute;top:-6px;bottom:-6px;width:2px;background:#fff}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.out div{background:#0F141C;border:1px solid #262C39;border-radius:10px;padding:10px 12px}
+.out small{display:block;font-size:12px;color:#8A93A3}
+.out b{font-size:20px;color:#fff}
+.verdict{margin-top:14px;padding:12px 14px;border-radius:10px;font-weight:600;font-size:15px}
+.verdict.ok{background:#0E2A1B;color:#7CE7A6}.verdict.bad{background:#2E1313;color:#FFA39E}.verdict.na{background:#1E1B33;color:#C8C4FF}
+/* cards */
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pain{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:10px;align-content:start}
+.pain .n{font-weight:800;color:var(--pri);font-size:14px}
+.pain p{margin:0;color:var(--ink2)}
+.pain .we{background:var(--pri-bg);border-radius:10px;padding:12px 14px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.step ul{margin:0;padding-left:18px;color:var(--ink2);font-size:15.5px;display:grid;gap:6px}
+.step .t{margin-top:auto;display:flex;gap:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.step .t small{display:block;color:var(--mut);font-size:12.5px}
+.price{font-weight:650}
+.free{color:var(--ok);font-weight:700}
+.scope{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.scope ul{margin:0;padding:0;list-style:none}
+.scope li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+.scope li b{flex:none;width:22px;text-align:center}
+.yes b{color:var(--ok)}.no b{color:var(--no)}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:650;font-size:17px}
+details p{margin:10px 0 0;color:var(--ink2)}
+.cta{background:#0B0E14;color:#E6EAF2;border-radius:18px;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.cta h2{color:#fff}.cta p{margin:0;opacity:.85;max-width:40em}
+.cta .btn.p{background:#22D3EE;color:#0B0E14}
+.addr{display:block;margin-top:10px;font-size:14px;opacity:.8}
+.src{font-size:13px;color:var(--mut);margin-top:18px}
+/* home */
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.prod{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.prod .tag{font-size:13px;font-weight:700;color:var(--cy)}
+.prod.soon{border-style:dashed;color:var(--mut)}
+.prod p{margin:0;color:var(--ink2)}
+.prod.soon p{color:var(--mut)}
+.prod .btn{margin-top:auto;align-self:flex-start}
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.loop div{border-top:3px solid var(--pri);padding-top:12px}
+.loop div:last-child{border-top-color:var(--cy)}
+.loop p{margin:0;color:var(--ink2);font-size:15.5px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+[data-view]{display:none}[data-view].on{display:block}
+@media(max-width:900px){.hero,.pains,.faq,.scope,.prods{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){nav a.l{display:none}.cta{grid-template-columns:minmax(0,1fr)}.out{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.in{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="#" class="logo">
-                <div class="logo-icon">
-                    <span>B</span>
-                </div>
-                <span class="logo-text">BellmanLoop</span>
-            </a>
-            <button class="mobile-menu-button">
-                <i class="fas fa-bars"></i>
-            </button>
-            <div class="nav-links">
-                <a href="#features">Features</a>
-                <a href="#benefits">Benefits</a>
-                <div class="language-switcher">
-                    <button class="language-button">
-                        <span class="flag-icon">🇺🇸</span>
-                        <span class="language-text">English</span>
-                        <i class="fas fa-chevron-down"></i>
-                    </button>
-                    <div class="language-dropdown">
-                        <a href="index.html" class="language-option active">
-                            <span class="flag-icon">🇺🇸</span>
-                            <span class="language-name">English</span>
-                        </a>
-                        <a href="index.es.html" class="language-option">
-                            <span class="flag-icon">🇪🇸</span>
-                            <span class="language-name">Español</span>
-                        </a>
-                        <a href="index.pt.html" class="language-option">
-                            <span class="flag-icon">🇧🇷</span>
-                            <span class="language-name">Português</span>
-                        </a>
-                        <a href="index.zh.html" class="language-option">
-                            <span class="flag-icon">🇨🇳</span>
-                            <span class="language-name">中文</span>
-                        </a>
-                    </div>
-                </div>
-                <a href="#contact" class="nav-cta-button">Contact Sales</a>
-            </div>
-        </nav>
-    </header>
+<nav>
+  <a class="logo" href="#home"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 8a4 4 0 1 0 4-4" stroke="#06B6D4" stroke-width="2.2" stroke-linecap="round"/><circle cx="8" cy="4" r="1.8" fill="#8B83FF"/></svg></i>BellmanLoop</a>
+  <a class="l" href="#home" data-nav="home"><span class="e">Company</span><span class="z">公司</span></a>
+  <a class="l" href="#hk-cds" data-nav="hk-cds"><span class="e">HK: CDS Cut-off Card</span><span class="z">香港：信資通批核卡</span></a>
+  <button class="lang" id="lang" type="button" aria-label="Switch language">中文</button>
+  <a class="btn p" href="#contact"><span class="e">Contact</span><span class="z">聯絡我們</span></a>
+</nav>
 
-    <main>
-        <section class="hero">
-            <div class="container">
-                <div class="hero-layout">
-                    <div class="hero-content">
-                        <h1>Upgrade to Smarter Debt Recovery with BellmanLoop AI</h1>
-                        <p class="hero-description">Managing a team of <span class="highlight">human</span> debt collectors can be unpredictable and time-consuming. <span class="highlight">Productivity</span> varies, <span class="highlight">quality control</span> is a constant struggle, and <span class="highlight">scaling</span> your team to meet demand often requires significant investment in hiring, training, and oversight.</p>
-                        <div class="hero-cta">
-                            <a href="#contact" class="cta-button">Contact us <i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </div>
-                    <div class="hero-visual">
-                        <div class="code-preview">
-                            <div class="code-header">
-                                <div class="code-tabs">
-                                    <button class="tab active" data-lang="python">Python</button>
-                                    <button class="tab" data-lang="nodejs">Node.js</button>
-                                    <button class="tab" data-lang="ruby">Ruby</button>
-                                </div>
-                            </div>
-                            <div class="code-content">
-                                <pre class="code-sample active" data-lang="python"><code class="language-python">
-# Initialize AI Debt Collection Agent
-from ai_debt_collection import Agent
+<!-- ================= COMPANY HOME ================= -->
+<div data-view="home">
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1><span class="e">Credit and fraud decision rules for lenders</span><span class="z">為放債機構訂立信貸及防詐騙決策規則</span></h1>
+    <p class="lead"><span class="e">Each market has its own rules and data. We build one product for each: a fixed-scope piece of work that turns new rules and data into clear approve, limit and decline decisions, tested on the lender's own loans.</span><span class="z">每個市場有自己的規例和數據。我們為每個市場設計一項產品：範圍固定，把新規例和新數據變成清楚的批核、額度及拒絕決定，並以放債機構自己的貸款數據驗證。</span></p>
+    <div class="row"><a class="btn p" href="#hk-cds"><span class="e">See the Hong Kong product</span><span class="z">查看香港產品</span></a><a class="btn s" href="#contact"><span class="e">Talk to us</span><span class="z">與我們聯絡</span></a></div>
+    <div class="facts">
+      <div><b><span class="e">About 10 years</span><span class="z">約10年</span></b><span><span class="e">fraud and credit risk work at scale in lending and payments</span><span class="z">大規模借貸及支付業務的防詐騙與信貸風險經驗</span></span></div>
+      <div><b><span class="e">One desk</span><span class="z">一套規則</span></b><span><span class="e">fraud and credit together, because many early defaults are fraud</span><span class="z">防詐騙與信貸一併處理，因為不少早期違約其實是詐騙</span></span></div>
+      <div><b><span class="e">Any system</span><span class="z">任何系統</span></b><span><span class="e">rules written for the system you already use</span><span class="z">規則配合您現有的系統</span></span></div>
+    </div>
+  </div>
+  <div class="loop" aria-label="How we work">
+    <div><h3><span class="e">Read the rule</span><span class="z">讀懂規例</span></h3><p><span class="e">What the new rule or data source asks, and what it leaves to you.</span><span class="z">新規例或數據要求甚麼，又留給您自行決定甚麼。</span></p></div>
+    <div><h3><span class="e">Set the card</span><span class="z">訂立批核卡</span></h3><p><span class="e">Approve, cap or decline for each band, with the reason written down.</span><span class="z">每個組別：批核、限額或拒絕，並寫明理由。</span></p></div>
+    <div><h3><span class="e">Test it</span><span class="z">驗證</span></h3><p><span class="e">Back-test on your past loans before it goes live.</span><span class="z">上線前以您過往的貸款回測。</span></p></div>
+    <div><h3><span class="e">Review monthly</span><span class="z">每月檢討</span></h3><p><span class="e">Read the numbers and tune the card when they move.</span><span class="z">每月檢視數字，數字變動時調整。</span></p></div>
+  </div>
+</div></header>
 
-agent = Agent(
-    model="advanced",
-    compliance_level="strict",
-    languages=["en", "es", "zh"]
-)
+<section class="band alt"><div class="wrap">
+  <h2><span class="e">Products by market</span><span class="z">各市場產品</span></h2>
+  <p class="sub"><span class="e">One product per market, built around a dated rule change. More markets will follow.</span><span class="z">每個市場一項產品，針對有明確生效日期的規例改變。更多市場陸續推出。</span></p>
+  <div class="prods">
+    <article class="prod">
+      <span class="tag"><span class="e">Hong Kong · licensed money lenders</span><span class="z">香港・持牌放債人</span></span>
+      <h3><span class="e">CDS Cut-off Card</span><span class="z">信資通批核卡</span></h3>
+      <p><span class="e">Approval rules for the DSR cap (in force since 1 Aug 2026) and for Credit Data Smart reports (from 1 Jun 2027).</span><span class="z">配合供款與入息比率上限（2026年8月1日起生效）及信資通報告（2027年6月1日起）的批核規則。</span></p>
+      <a class="btn p" href="#hk-cds"><span class="e">Open</span><span class="z">查看</span></a>
+    </article>
+    <article class="prod soon"><span class="tag"><span class="e">Next market</span><span class="z">下一個市場</span></span><h3><span class="e">In preparation</span><span class="z">籌備中</span></h3><p><span class="e">A fraud and early-default product for another market.</span><span class="z">為另一個市場而設的防詐騙及早期違約產品。</span></p></article>
+    <article class="prod soon"><span class="tag"><span class="e">Next market</span><span class="z">下一個市場</span></span><h3><span class="e">In preparation</span><span class="z">籌備中</span></h3><p><span class="e">A new-account exposure product for payment firms.</span><span class="z">為支付公司而設的新帳戶風險額度產品。</span></p></article>
+  </div>
+</div></section>
+</div>
 
-# Handle multiple cases simultaneously
-async def process_cases(cases):
-    results = await agent.bulk_process(
-        cases,
-        strategy="optimal",
-        max_concurrent=1000
-    )
-    
-    return {
-        "success_rate": results.success_rate,
-        "recovery_amount": results.total_recovered,
-        "compliance_score": results.compliance_score
-    }</code></pre>
-                                <pre class="code-sample" data-lang="nodejs"><code class="language-javascript">
-// Initialize AI Debt Collection Agent
-const { Agent } = require('ai-debt-collection');
+<!-- ================= HK CDS PRODUCT ================= -->
+<div data-view="hk-cds">
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1><span class="e">Keep good borrowers inside the DSR cap</span><span class="z">讓優質借款人符合供款與入息比率上限</span></h1>
+    <p class="lead"><span class="e">For Hong Kong licensed money lenders. The rules tell you what to check. They do not tell you how to decide. We set the decision rules between the CDS report and your approve button, and test them on your own loans.</span><span class="z">為香港持牌放債人而設。規例列明要查甚麼，卻沒有說明如何決定。我們在信資通報告與您的批核按鈕之間訂立決策規則，並以您自己的貸款數據驗證。</span></p>
+    <div class="row"><a class="btn p" href="#contact"><span class="e">Get a free one-page note</span><span class="z">索取免費一頁筆記</span></a><a class="btn s" href="#offer"><span class="e">See the 3 steps</span><span class="z">查看三個步驟</span></a></div>
+    <div class="facts">
+      <div><b>35% / 40%</b><span><span class="e">DSR cap for income up to HK$6,000 / HK$12,000, since 1 Aug 2026</span><span class="z">月入HK$6,000或以下／HK$12,000或以下的比率上限，2026年8月1日起</span></span></div>
+      <div><b><span class="e">1 Jun 2027</span><span class="z">2027年6月1日</span></b><span><span class="e">CDS upload every 30 days; about 340 lenders must also use reports</span><span class="z">每30天向信資通上載資料；約340間放債人須查閱報告</span></span></div>
+      <div><b><span class="e">Para 97</span><span class="z">第97段</span></b><span><span class="e">each lender writes its own decision factors</span><span class="z">每間放債人須自行訂立評估因素</span></span></div>
+    </div>
+  </div>
+  <div class="calc" aria-label="DSR calculator">
+    <h3><span class="e">Try it: does this loan fit the cap?</span><span class="z">試算：這筆貸款是否符合上限？</span></h3>
+    <p class="note"><span class="e">Sample values. Repayment uses a standard monthly instalment at the APR; your loan schedule wins.</span><span class="z">示例數值。每月供款以實際年利率按月等額計算，以貸款合約還款表為準。</span></p>
+    <div class="in">
+      <label><span><span class="e">Monthly income (HK$)</span><span class="z">每月入息（港元）</span></span><input id="inc" type="number" inputmode="decimal" min="0" value="6000"></label>
+      <label><span><span class="e">Other unsecured repayments a month (HK$)</span><span class="z">其他無抵押貸款每月供款（港元）</span></span><input id="oth" type="number" inputmode="decimal" min="0" value="1000"></label>
+      <label><span><span class="e">New loan amount (HK$)</span><span class="z">新貸款金額（港元）</span></span><input id="amt" type="number" inputmode="decimal" min="0" value="20000"></label>
+      <label><span><span class="e">Term (months)</span><span class="z">還款期（月）</span></span><input id="term" type="number" inputmode="numeric" min="1" value="12"></label>
+      <label><span><span class="e">APR (%)</span><span class="z">實際年利率（%）</span></span><input id="apr" type="number" inputmode="decimal" min="0" value="30"></label>
+    </div>
+    <div class="meter"><i id="bar"></i><u id="cap"></u></div>
+    <div class="out">
+      <div><small><span class="e">DSR</span><span class="z">供款與入息比率</span></small><b id="dsr">–</b></div>
+      <div><small><span class="e">Cap</span><span class="z">上限</span></small><b id="capv">–</b></div>
+      <div><small><span class="e">Largest loan that fits</span><span class="z">可批最高金額</span></small><b id="max">–</b></div>
+    </div>
+    <div class="verdict" id="ver"></div>
+  </div>
+</div></header>
 
-const agent = new Agent({
-    model: 'advanced',
-    complianceLevel: 'strict',
-    languages: ['en', 'es', 'zh']
-});
+<section class="band alt" id="pains"><div class="wrap">
+  <h2><span class="e">Four problems the new rules leave to you</span><span class="z">新規例留給您解決的四個問題</span></h2>
+  <p class="sub"><span class="e">Ranked by what they cost you today.</span><span class="z">按目前對您的影響排列。</span></p>
+  <div class="pains">
+    <article class="pain"><span class="n">1</span><h3><span class="e">The cap cuts volume</span><span class="z">上限減少放款量</span></h3>
+      <p><span class="e">Some repeat customers can no longer borrow, and some new applicants fail the cap. A flat decline loses good borrowers.</span><span class="z">部分舊客戶不能再借，部分新申請人超出上限。一律拒絕，會失去優質借款人。</span></p>
+      <div class="we"><span class="e"><b>What we do:</b> size the offer to fit, with a smaller first loan, a different term or a consolidation that clears old debt, within the rules.</span><span class="z"><b>我們的做法：</b>在規例之內調整貸款方案：較低的首筆金額、不同的還款期，或清還舊債的重組貸款。</span></div></article>
+    <article class="pain"><span class="n">2</span><h3><span class="e">Income, without slowing the fast flow</span><span class="z">核實入息，又不拖慢審批</span></h3>
+      <p><span class="e">Every loan needs "reasonable steps" on income, but no document list is set, and CDS shows debts, not income. HK$12,000 is a cliff: a borrower who states HK$12,500 is outside the cap.</span><span class="z">每筆貸款都要就入息採取「合理步驟」，但規例沒有列明文件，信資通亦只顯示債務、不顯示入息。HK$12,000是分界線：申報HK$12,500的借款人便不受上限約束。</span></p>
+      <div class="we"><span class="e"><b>What we do:</b> a tiered income rule: light checks for most applicants, proof only near the cap or the HK$12,000 line.</span><span class="z"><b>我們的做法：</b>分層入息規則：大部分申請人輕量核實，只有接近上限或HK$12,000分界線時才要求證明。</span></div></article>
+    <article class="pain"><span class="n">3</span><h3><span class="e">When to pull a report</span><span class="z">何時查閱報告</span></h3>
+      <p><span class="e">Each report costs money. The rules ask for a check before each new loan or significant increase, but do not define "significant".</span><span class="z">每份報告都有成本。規例要求在每筆新貸款或大幅增加貸款前查核，卻沒有界定何謂「大幅」。</span></p>
+      <div class="we"><span class="e"><b>What we do:</b> cheap checks first, then the report only for applicants who can pass, plus one written re-check trigger for top-ups.</span><span class="z"><b>我們的做法：</b>先做低成本查核，只為有機會獲批的申請人查閱報告，並為加借訂立一條書面重查規則。</span></div></article>
+    <article class="pain"><span class="n">4</span><h3><span class="e">Using the report well</span><span class="z">善用信資通報告</span></h3>
+      <p><span class="e">The report shows each borrower's other loans and payment history. The DSR is only one use of it.</span><span class="z">報告顯示借款人的其他貸款及還款紀錄，計算比率只是其中一個用途。</span></p>
+      <div class="we"><span class="e"><b>What we do:</b> a card of report fields × DSR band: approve, approve with a capped first loan, or decline, with a reason in each loan file.</span><span class="z"><b>我們的做法：</b>以報告欄位 × 比率組別製成批核卡：批核、限額批核或拒絕，並在每份貸款檔案寫明理由。</span></div></article>
+  </div>
+</div></section>
 
-// Handle multiple cases simultaneously
-async function processCases(cases) {
-    const results = await agent.bulkProcess(
-        cases,
-        {
-            strategy: 'optimal',
-            maxConcurrent: 1000
-        }
-    );
-    
-    return {
-        successRate: results.successRate,
-        recoveryAmount: results.totalRecovered,
-        complianceScore: results.complianceScore
-    };</code></pre>
-                                <pre class="code-sample" data-lang="ruby"><code class="language-ruby">
-# Initialize AI Debt Collection Agent
-require 'ai_debt_collection'
+<section class="band" id="offer"><div class="wrap">
+  <h2><span class="e">Three steps. Stop after any one.</span><span class="z">三個步驟，隨時可停。</span></h2>
+  <p class="sub"><span class="e">Fixed scope and price, agreed in writing before work starts. You own every rule and card.</span><span class="z">範圍及價錢固定，開始前以書面確認。所有規則及批核卡歸您所有。</span></p>
+  <div class="steps">
+    <article class="step"><h3><span class="e">1. Findings note</span><span class="z">1. 一頁筆記</span></h3>
+      <ul><li><span class="e">What CDS and the cap mean for your firm</span><span class="z">信資通及上限對貴公司的影響</span></li><li><span class="e">2 or 3 risks, each with a number</span><span class="z">2至3項風險，每項附數字</span></li><li><span class="e">One small first step</span><span class="z">一個小小的第一步</span></li></ul>
+      <div class="t"><div><small><span class="e">Time</span><span class="z">時間</span></small><span class="e">1 week</span><span class="z">1星期</span></div><div><small><span class="e">Price</span><span class="z">價錢</span></small><span class="free"><span class="e">Free</span><span class="z">免費</span></span></div></div></article>
+    <article class="step"><h3><span class="e">2. Cut-off decision check</span><span class="z">2. 批核界線檢查</span></h3>
+      <ul><li><span class="e">The card: report fields × DSR band</span><span class="z">批核卡：報告欄位 × 比率組別</span></li><li><span class="e">Breakeven line for each product</span><span class="z">每項產品的收支平衡線</span></li><li><span class="e">Back-test on 12 months of your loans</span><span class="z">以您12個月的貸款回測</span></li><li><span class="e">Income rule and the affordability page of your written policy</span><span class="z">入息規則及書面政策中的負擔能力部分</span></li></ul>
+      <div class="t"><div><small><span class="e">Time</span><span class="z">時間</span></small><span class="e">2 weeks</span><span class="z">2星期</span></div><div><small><span class="e">Price</span><span class="z">價錢</span></small><span class="price"><span class="e">Quoted after the free note</span><span class="z">提供筆記後報價</span></span></div></div></article>
+    <article class="step"><h3><span class="e">3. Monthly review</span><span class="z">3. 每月檢討</span></h3>
+      <ul><li><span class="e">Approval rate, first-payment default, DSR exceptions, upload rejects</span><span class="z">批核率、首期違約、比率例外、上載被拒</span></li><li><span class="e">Card changes when the numbers move</span><span class="z">數字變動時調整批核卡</span></li><li><span class="e">Sample of loan files checked for a full record</span><span class="z">抽查貸款檔案紀錄是否完整</span></li></ul>
+      <div class="t"><div><small><span class="e">Time</span><span class="z">時間</span></small><span class="e">Monthly</span><span class="z">每月</span></div><div><small><span class="e">Price</span><span class="z">價錢</span></small><span class="price"><span class="e">Quoted after the free note</span><span class="z">提供筆記後報價</span></span></div></div></article>
+  </div>
+</div></section>
 
-agent = AIDebtCollection::Agent.new(
-  model: 'advanced',
-  compliance_level: 'strict',
-  languages: ['en', 'es', 'zh']
-)
+<section class="band alt"><div class="wrap">
+  <h2><span class="e">What we do, and what we do not do</span><span class="z">我們做甚麼，不做甚麼</span></h2>
+  <div class="scope">
+    <ul class="yes">
+      <li><b>✓</b><span><span class="e">Approval cut-offs, first-loan limits and income rules</span><span class="z">批核界線、首筆貸款額度及入息規則</span></span></li>
+      <li><b>✓</b><span><span class="e">Fraud and early-default rules in the same card</span><span class="z">防詐騙及早期違約規則一併納入</span></span></li>
+      <li><b>✓</b><span><span class="e">Work with any CDS bureau, full or simplified report</span><span class="z">適用於任何信資通信貸資料服務機構，完整或簡化報告皆可</span></span></li>
+      <li><b>✓</b><span><span class="e">A reason in each loan file, for your own records</span><span class="z">每份貸款檔案寫明理由，供您存檔</span></span></li>
+    </ul>
+    <ul class="no">
+      <li><b>✕</b><span><span class="e">Licence applications or filings with the Registry</span><span class="z">牌照申請或向註冊處提交文件</span></span></li>
+      <li><b>✕</b><span><span class="e">Data upload, file conversion or IT systems</span><span class="z">資料上載、檔案轉換或資訊科技系統</span></span></li>
+      <li><b>✕</b><span><span class="e">Selling credit reports or scores</span><span class="z">出售信貸報告或評分</span></span></li>
+      <li><b>✕</b><span><span class="e">Fees per loan or a share of revenue</span><span class="z">按每筆貸款收費或分成</span></span></li>
+    </ul>
+  </div>
+</div></section>
 
-# Handle multiple cases simultaneously
-def process_cases(cases)
-  results = agent.bulk_process(
-    cases,
-    strategy: 'optimal',
-    max_concurrent: 1000
-  )
-  
-  {
-    success_rate: results.success_rate,
-    recovery_amount: results.total_recovered,
-    compliance_score: results.compliance_score
-  }
-end</code></pre>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section class="band"><div class="wrap">
+  <h2><span class="e">Questions</span><span class="z">常見問題</span></h2>
+  <div class="faq">
+    <div>
+      <details open><summary><span class="e">Do we need a new system?</span><span class="z">需要購買新系統嗎？</span></summary><p><span class="e">No. The card works in the system or spreadsheet you use now.</span><span class="z">不需要。批核卡可配合您現有的系統或試算表使用。</span></p></details>
+      <details><summary><span class="e">What data do you need?</span><span class="z">需要甚麼數據？</span></summary><p><span class="e">An anonymised loan-level export under a data agreement. No names or contact details. We keep nothing after the work ends.</span><span class="z">在資料協議下提供已去除身份的逐筆貸款資料，無需姓名或聯絡資料。工作完成後我們不保留任何資料。</span></p></details>
+      <details><summary><span class="e">We are small. Is our data enough?</span><span class="z">我們規模小，數據足夠嗎？</span></summary><p><span class="e">If you have few bad loans, we start from market default rates and capped first loans, and we say which parts are not yet proven.</span><span class="z">如壞帳數目不多，我們會以市場違約率及首筆貸款限額作起點，並說明哪些部分仍未證實。</span></p></details>
+    </div>
+    <div>
+      <details><summary><span class="e">Do you deal with the Registry for us?</span><span class="z">你們會代我們與註冊處聯絡嗎？</span></summary><p><span class="e">No. We give you the rules and the written reasons for your own policy and records.</span><span class="z">不會。我們提供規則及書面理由，供您的政策及紀錄使用。</span></p></details>
+      <details><summary><span class="e">Who does the work?</span><span class="z">由誰負責？</span></summary><p><span class="e">One senior risk lead with about 10 years of fraud and credit risk work at scale. No junior hand-off.</span><span class="z">由一位擁有約10年大規模防詐騙及信貸風險經驗的資深人員親自負責，不轉交初級同事。</span></p></details>
+      <details><summary><span class="e">Is this legal advice?</span><span class="z">這是法律意見嗎？</span></summary><p><span class="e">No. We work on credit decisions and risk numbers. For legal questions, ask your lawyer.</span><span class="z">不是。我們處理信貸決策及風險數字。法律問題請諮詢您的律師。</span></p></details>
+    </div>
+  </div>
+  <p class="src"><span class="e">Sources: Companies Registry guidelines on licensing conditions (Apr 2026), paras 93-105 and Annex 8; LegCo Financial Affairs Panel paper (Apr 2026), paras 16-19.</span><span class="z">資料來源：公司註冊處《牌照條件指引》（2026年4月）第93至105段及附件8；立法會財經事務委員會文件（2026年4月）第16至19段。</span></p>
+</div></section>
+</div>
 
-        <section id="features" class="section">
-            <div class="container">
-                <div class="features-layout">
-                    <div class="features-content">
-                        <h2>Bring your vision to life</h2>
-                        <p class="section-description">Our AI is designed to handle diverse debt collection scenarios while maintaining strict compliance standards. We support sophisticated communication styles and regulatory frameworks to help streamline your collection processes.</p>
-                    </div>
-                    
-                    <div class="features-grid">
-                        <div class="feature-item">
-                            <div class="feature-icon">
-                                <i class="fas fa-check-circle"></i>
-                            </div>
-                            <h3>Consistency & Quality</h3>
-                            <p>Standardized performance across all interactions with consistent communication style and enhanced compliance with regulatory requirements.</p>
-                            <a href="#contact" class="feature-link">Learn more</a>
-                        </div>
+<section class="band" id="contact"><div class="wrap">
+  <div class="cta">
+    <div><h2><span class="e">Ask for your free one-page note</span><span class="z">索取免費一頁筆記</span></h2><p><span class="e">Tell us your firm's name. We send the note within one week, from public facts only.</span><span class="z">告訴我們貴公司名稱，我們會在一星期內以公開資料寄上筆記。</span></p></div>
+    <div><a class="btn p" href="mailto:john@bellmanloop.com?subject=CDS%20note"><span class="e">Email us</span><span class="z">電郵聯絡</span></a><span class="addr">john@bellmanloop.com</span><span class="addr">+65 8960 8810</span></div>
+  </div>
+</div></section>
 
-                        <div class="feature-item">
-                            <div class="feature-icon">
-                                <i class="fas fa-expand-arrows-alt"></i>
-                            </div>
-                            <h3>Flexible & Scalable</h3>
-                            <p>Expand or shrink operations effortlessly with pay-as-you-go pricing. Quickly adjust capacity to meet changing needs.</p>
-                            <a href="#contact" class="feature-link">Get started</a>
-                        </div>
+<section class="band alt" id="privacy"><div class="wrap" style="max-width:820px;margin-inline:0">
+  <h2><span class="e">Privacy notice</span><span class="z">私隱聲明</span></h2>
+  <p class="e">BellmanLoop runs this site. We do not use cookies, trackers or analytics. If you email us, we use your name, email and message only to answer you and to send the note you ask for. We do not sell or share them. If we wrote to you first, we found your firm on the Companies Registry list of licensed money lenders; reply "no" and we will not contact you again. We delete contact details 6 months after our last email if there is no reply. To see, correct or delete your data, email john@bellmanloop.com.</p>
+  <p class="z">本網站由 BellmanLoop 營運。我們不使用 cookies、追蹤或分析工具。如您電郵聯絡我們，我們只會用您的姓名、電郵及訊息內容回覆您及寄上您索取的筆記，不會出售或轉交他人。如我們先聯絡您，資料來自公司註冊處的持牌放債人名單；回覆「不用」，我們便不再聯絡。如無回覆，我們會在最後一封電郵後6個月刪除聯絡資料。如需查閱、更正或刪除資料，請電郵 john@bellmanloop.com。</p>
+</div></section>
+<footer class="band"><div class="wrap"><span>© 2026 BellmanLoop</span><a href="#privacy"><span class="e">Privacy notice</span><span class="z">私隱聲明</span></a></div></footer>
 
-                        <div class="feature-item">
-                            <div class="feature-icon">
-                                <i class="fas fa-brain"></i>
-                            </div>
-                            <h3>Self-Learning System</h3>
-                            <p>Continuously improves through reinforcement learning, optimizing strategies based on past interactions and outcomes.</p>
-                            <a href="#contact" class="feature-link">Discover more</a>
-                        </div>
-
-                        <div class="feature-item">
-                            <div class="feature-icon">
-                                <i class="fas fa-chart-line"></i>
-                            </div>
-                            <h3>Real-time Analytics</h3>
-                            <p>Comprehensive dashboards with actionable insights into performance, outcomes, and collection strategies.</p>
-                            <a href="#contact" class="feature-link">Learn more</a>
-                        </div>
-
-                        <div class="feature-item">
-                            <div class="feature-icon">
-                                <i class="fas fa-comments"></i>
-                            </div>
-                            <h3>Multi-Channel Support</h3>
-                            <p>Engage effectively through any communication channel with tailored strategies to match your brand voice.</p>
-                            <a href="#contact" class="feature-link">Get started</a>
-                        </div>
-
-                        <div class="feature-item">
-                            <div class="feature-icon">
-                                <i class="fas fa-language"></i>
-                            </div>
-                            <h3>Multi-language Support</h3>
-                            <p>Communicate effectively in multiple languages, ensuring clear and culturally appropriate debt collection across diverse communities.</p>
-                            <a href="#contact" class="feature-link">Discover more</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="benefits" class="section">
-            <div class="container">
-                <h2>Transform Your Operations</h2>
-                <p class="section-description">Experience the future of debt collection with our AI-powered solution that scales with your business.</p>
-
-                <div class="benefits-list">
-                    <div class="benefit-item">
-                        <i class="fas fa-chart-line"></i>
-                        <h3>Higher Recovery Rate</h3>
-                        <div class="stat">2.5x</div>
-                        <p>Optimize collection strategies in real-time with AI-driven insights, leading to significantly improved recovery rates per dollar invested.</p>
-                    </div>
-                    <div class="benefit-item">
-                        <i class="fas fa-dollar-sign"></i>
-                        <h3>Cost Reduction</h3>
-                        <div class="stat">-60%</div>
-                        <p>Reduce operational costs dramatically while maintaining or improving collection rates through automated, efficient processes.</p>
-                    </div>
-                    <div class="benefit-item">
-                        <i class="fas fa-heart"></i>
-                        <h3>Enhanced Satisfaction</h3>
-                        <div class="stat">95%</div>
-                        <p>Improve customer experience with consistent, professional interactions and personalized communication strategies.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="section contact-section">
-            <div class="container">
-                <div class="contact-layout">
-                    <div class="contact-image">
-                        <img src="mosaic question mark.webp" alt="Stylized question mark illustration" class="question-mark-image">
-                    </div>
-                    <div class="contact-content">
-                        <h2>Ready to transform your debt collection?</h2>
-                        <p>Contact our team to learn more about our AI-powered solution and pricing for your business.</p>
-                        
-                        <form id="contact-form" class="contact-form" action="https://formspree.io/f/xdkopdrv" method="POST">
-                            <div class="form-row">
-                                <div class="form-group full-width">
-                                    <label for="name">Name*</label>
-                                    <input type="text" id="name" name="name" required>
-                                </div>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="email">Email*</label>
-                                <input type="email" id="email" name="email" required>
-                            </div>
-                            
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="company">Company</label>
-                                    <input type="text" id="company" name="company">
-                                </div>
-                                <div class="form-group">
-                                    <label for="jobTitle">Job Title</label>
-                                    <input type="text" id="jobTitle" name="job_title">
-                                </div>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="message">Message</label>
-                                <textarea id="message" name="message"></textarea>
-                            </div>
-                            
-                            <div class="form-consent">
-                                <label class="checkbox-container">
-                                    <input type="checkbox" name="_optin" value="true">
-                                    <span class="checkmark"></span>
-                                    <span class="consent-text">
-                                        I agree to receive communications from BellmanLoop.
-                                    </span>
-                                </label>
-                            </div>
-                            
-                            <button type="submit" class="submit-button">Submit</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-wrapper">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>Product</h3>
-                    <a href="#features">Features</a>
-                    <a href="#benefits">Benefits</a>
-                </div>
-                <div class="footer-section">
-                    <h3>Company</h3>
-                    <a href="#">About Us</a>
-                </div>
-                <div class="footer-section">
-                    <h3>Contact</h3>
-                    <a href="mailto:contact@bellmanloop.com">contact@bellmanloop.com</a>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-linkedin"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 BellmanLoop. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-ruby.min.js"></script>
-    <script src="./script.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+const views=[...document.querySelectorAll('[data-view]')];
+const route=()=>{const h=location.hash.slice(1);let v=views.find(x=>x.dataset.view===h);if(!v&&h&&h!=='contact'&&h!=='privacy')v=views.find(x=>x.querySelector('#'+CSS.escape(h)));if(!v)v=document.querySelector('[data-view].on')||views[0];views.forEach(x=>x.classList.toggle('on',x===v));document.querySelectorAll('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===v.dataset.view));const t=h&&v.dataset.view!==h&&document.getElementById(h);if(t)t.scrollIntoView();};
+window.addEventListener('hashchange',()=>{route();if(views.some(v=>v.dataset.view===location.hash.slice(1)))window.scrollTo(0,0);});
+route();
+let lang='en';try{lang=localStorage.getItem('bl-lang')||'en'}catch(e){}
+const setLang=l=>{lang=l;root.dataset.l=l;root.lang=l==='zh'?'zh-Hant-HK':'en';$('lang').textContent=l==='zh'?'English':'中文';try{localStorage.setItem('bl-lang',l)}catch(e){}calc();};
+$('lang').addEventListener('click',()=>setLang(lang==='zh'?'en':'zh'));
+const hk=n=>'HK$'+Math.round(n).toLocaleString('en-HK');
+const pmt=(a,m,apr)=>{const r=apr/1200;return r?a*r/(1-(1+r)**(-m)):a/m;};
+const calc=()=>{
+  const inc=+$('inc').value||0,oth=+$('oth').value||0,amt=+$('amt').value||0,m=Math.max(1,Math.round(+$('term').value||1)),apr=+$('apr').value||0;
+  const zh=lang==='zh';
+  const cap=inc<=0?null:inc<=6000?.35:inc<=12000?.40:null;
+  const p=pmt(amt,m,apr),dsr=inc>0?(oth+p)/inc:0;
+  $('dsr').textContent=inc>0?(dsr*100).toFixed(1)+'%':'–';
+  $('capv').textContent=cap?Math.round(cap*100)+'%':(zh?'不適用':'None');
+  const bar=$('bar'),scale=.8;
+  bar.style.width=Math.min(100,dsr/scale*100)+'%';
+  const ver=$('ver');
+  if(!cap){$('cap').style.display='none';bar.classList.remove('over');$('max').textContent='–';ver.className='verdict na';ver.textContent=inc>12000?(zh?'月入超過HK$12,000：比率上限不適用，但仍須評估負擔能力。注意申報入息是否屬實。':'Income over HK$12,000: no DSR cap, but an affordability check is still needed. Check that the stated income is true.'):(zh?'請輸入每月入息。':'Enter a monthly income.');return;}
+  $('cap').style.display='';$('cap').style.left=Math.min(100,cap/scale*100)+'%';
+  const room=cap*inc-oth,r=apr/1200,maxA=room<=0?0:(r?room*(1-(1+r)**(-m))/r:room*m);
+  $('max').textContent=hk(maxA);
+  const over=dsr>cap;bar.classList.toggle('over',over);
+  ver.className='verdict '+(over?'bad':'ok');
+  ver.textContent=over?(zh?`超出上限：每月總供款${hk(oth+p)}，上限${hk(cap*inc)}。在${m}個月期下，最高可批${hk(maxA)}。`:`Over the cap: total repayment ${hk(oth+p)} a month against a limit of ${hk(cap*inc)}. At ${m} months, the largest loan that fits is ${hk(maxA)}.`):(zh?`符合上限：每月總供款${hk(oth+p)}，上限${hk(cap*inc)}。`:`Inside the cap: total repayment ${hk(oth+p)} a month against a limit of ${hk(cap*inc)}.`);
+};
+['inc','oth','amt','term','apr'].forEach(id=>$(id).addEventListener('input',calc));
+setLang(lang);
+}
+</script>
 </body>
-</html> 
+</html>
