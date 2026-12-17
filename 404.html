@@ -4,8 +4,8 @@
 <style>body{font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang HK","Microsoft JhengHei",sans-serif;display:grid;place-items:center;min-height:90vh;color:#0B0E14}</style></head>
 <body><p><a href="/">BellmanLoop</a></p>
 <script>
-(function(){var m=location.pathname.match(/^\/(hk|en)\/([A-Za-z0-9-]{1,20})\/?$/);
-var dest=m?('/?lang='+(m[1]==='en'?'en':'zh')+'#hk-cds'):'/';
+(function(){var m=location.pathname.match(/^\/(hk|en|ke)\/([A-Za-z0-9-]{1,20})\/?$/);
+var dest=!m?'/':(m[1]==='ke'?'/?lang=en#ke-lenders':('/?lang='+(m[1]==='en'?'en':'zh')+'#hk-cds'));
 setTimeout(function(){location.replace(dest)},m?900:0);})();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "71627582e468454ebe79f28838c3251e"}'></script>
